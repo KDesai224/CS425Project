@@ -1,21 +1,21 @@
 # DeBERTa evidence extractor (local Docker)
 
-A copy of `Notebooks/deBERTa_training.ipynb` from the `deBERTa` branch, set up to
-run on this machine's GPU in Docker instead of Colab. It trains
-`deepset/deberta-v3-large-squad2` on CUAD, tunes the "insufficient evidence"
-threshold on validation, scores test, and exports predictions for Gemma.
+`deBERTa_training.ipynb` trains `deepset/deberta-v3-large-squad2` on CUAD, tunes the
+"insufficient evidence" threshold on validation, scores test, and exports the
+predictions, in Docker on one GPU.
 
 ## Needs
 
 - Docker Desktop running, with the WSL 2 backend and GPU support.
-- `E:\CS425\EvidenceExtraction` next to this repo, holding the shared data from
-  the team Drive. The container mounts it read-only at `/evidence`:
+- Model 1's training inputs, which are in this repository under
+  `../data/model1_training/`. The container mounts that folder read-only at
+  `/evidence`:
 
 | File | Contents |
 |---|---|
-| `Data Prep.zip` | contracts, questions, splits and chunks (Theo's data prep) |
+| `Data Prep.zip` | contracts, questions, splits and chunks |
 | `BM25/bm25_top10_{train,val,test}.jsonl.gz` | BM25's top 10 chunks for each question |
-| `synthetic_qa.jsonl` (only if you set `USE_SYNTH = True`) | synthetic plain-language questions |
+| `synthetic_qa.jsonl` (only if you set `USE_SYNTH = True`) | synthetic plain-language questions (not included) |
 
 To read the data from somewhere else, set `EVIDENCE` to that folder first
 (`$env:EVIDENCE="D:/path/to/folder"` in PowerShell).
@@ -65,17 +65,13 @@ The first run downloads DeBERTa-v3-large (1.7 GB) into `.cache/`.
 
 `<run>` is named from the settings, e.g. `deberta-v3-large-squad2_all0_syn0_neg3`.
 
-For that local run, git holds `runs/train_log.txt`, `test_preds.jsonl`,
-`threshold.json` and `final/config.json`. The weights and tokenizer files in
-`final/` (1.7 GB) stay local.
+The repository keeps `runs/train_log.txt`, `test_preds.jsonl`, `threshold.json` and
+`final/config.json`. The weights and tokenizer files in `final/` (1.7 GB) are not included.
 
-## Changes from the original notebook
+## Settings
 
-| Change | Why |
+| Setting | Value |
 |---|---|
-| Data is read from the mounted `EvidenceExtraction` folder instead of Google Drive, the Drive mount is removed, and the zip is unzipped into `data/` | runs locally |
-| `TRAIN_BS, GRAD_ACCUM, INFER_BS` = 8, 4, 16 (was 1, 32, 1) | uses the 3090's 24 GB. The effective batch is still 32, so training is otherwise the same. |
-| `%pip install` cell removed | the image has the dependencies |
-| `pd.set_option("display.max_columns", None, "display.width", 200)` added after the imports | the background run's log is plain text, where pandas would otherwise hide the middle columns of the by-category table |
-
-The model, settings, splits and metrics are unchanged.
+| `TRAIN_BS, GRAD_ACCUM, INFER_BS` | 8, 4, 16 (effective training batch 32; uses a 24 GB card) |
+| Data location | the mounted `/evidence` folder; `Data Prep.zip` is unzipped into `data/` |
+| Dependencies | installed in the Docker image |

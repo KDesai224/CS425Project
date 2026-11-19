@@ -311,18 +311,21 @@
     "n": 60,
     "in_scope": {
       "n": 40,
-      "routed_right": 39,
-      "via_clarification": 1,
-      "right_evidence": 31
+      "routed_right": 38,
+      "via_clarification": 0,
+      "right_evidence": 30
     },
     "out_of_scope": {
       "n": 20,
       "rejected": 19
     },
-    "rewrites": {
-      "n": 31,
-      "checks_passed": 24
+    "answers": {
+      "n": 30,
+      "pass": 23,
+      "flag": 4,
+      "fail": 2,
+      "declined": 1
     },
-    "seconds_mean": 4.94
+    "seconds_mean": 1.88
   }
 }

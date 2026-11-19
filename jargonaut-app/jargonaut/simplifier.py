@@ -1,10 +1,13 @@
-"""Step 6: rewrite the clause in plain English with Gemma 4 E4B and the Run 6 LoRA adapter.
+"""Rewrite a clause in plain English with Gemma 4 E4B and the Run 6 LoRA adapter.
 
 SYSTEM_PROMPT, build_messages, render_prompt, clean_output and the model loading
 and decoding settings are copied unchanged from Grpproj/jargonaut/common.py, the
 code the adapter was trained and validated with: the same system prompt, Gemma's
 chat template with thinking off, 4-bit NF4 weights, greedy decoding and at most
 512 new tokens. scripts/check_parity.py compares them with the original file.
+
+The same loaded model also routes questions and, since 2026-11-09, answers them
+(Simplifier.chat with the adapter off; see answer.py).
 """
 import re
 
@@ -97,3 +100,20 @@ class Simplifier:
 
     def rewrite(self, source):
         return self.rewrite_many([source], batch_size=1)[0]
+
+    def chat(self, messages, adapter=True, max_new_tokens=None):
+        """Greedy reply to any chat messages (one sequence), with the LoRA adapter on or off.
+
+        The answer step (answer.py) calls this with adapter=False: Run 6 was trained to
+        rewrite clauses with SYSTEM_PROMPT, not to answer questions, so questions go to the
+        base Gemma 4 E4B, as the router's do. Same decoding settings as rewrite_many.
+        """
+        import contextlib
+
+        torch, tokenizer, model = self.torch, self.tokenizer, self.model
+        enc = tokenizer(render_prompt(tokenizer, messages), return_tensors="pt", add_special_tokens=False).to(model.device)
+        off = model.disable_adapter() if not adapter and hasattr(model, "disable_adapter") else contextlib.nullcontext()
+        with off, torch.inference_mode():
+            out = model.generate(**enc, max_new_tokens=max_new_tokens or self.max_new_tokens, do_sample=False,
+                                 use_cache=True, temperature=None, top_p=None, top_k=None)
+        return clean_output(tokenizer.decode(out[0, enc["input_ids"].shape[1]:], skip_special_tokens=False))

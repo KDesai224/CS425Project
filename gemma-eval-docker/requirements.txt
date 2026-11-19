@@ -1,4 +1,4 @@
-# Same pins as Grpproj/requirements.txt for the libraries the adapter was trained
+# Same pins as gemma-training/requirements.txt for the libraries the adapter was trained
 # and validated with. torch is installed separately in the Dockerfile.
 transformers==5.18.0
 peft==0.21.2

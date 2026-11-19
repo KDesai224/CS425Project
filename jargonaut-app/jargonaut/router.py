@@ -14,7 +14,12 @@ Fallback (RuleRouter), used when Gemma is not loaded: keyword rules, then zero-s
 NLI with the checks' model. It is weaker; scripts/eval_router.py reports both.
 
 The option wording and CLARIFY_AT were chosen on the dev half of
-eval/router_questions.jsonl; the test half was run once afterwards.
+eval/router_questions.jsonl; the test half was run once afterwards. On 2026-11-09 the
+"None of these" option gained the confidentiality questions NDAs raise ("Can I share
+the information with my employees?" had gone to Anti-Assignment on every contract in
+eval/real_sample). Both halves were re-run (eval/router_results_gemma_*.json):
+dev 109/110 (was 108), test 106/110 (was 107). The new test error is "Can they change the
+terms of the contract without my consent?", now sent to Termination For Convenience.
 """
 import re
 from dataclasses import dataclass, field
@@ -50,9 +55,10 @@ GEMMA_OPTIONS = [
     ("Exclusivity", "Exclusivity: exclusive rights or territories, or having to buy from, sell to or work with only one party"),
     ("Ip Ownership Assignment", "IP ownership: who owns, or must assign, inventions, work product or intellectual property created under the contract"),
     ("Insurance", "Insurance: insurance a party must carry, its coverage amounts, and who must be named as insured"),
-    (OOS, "None of these: anything else, such as payments, confidentiality, warranties, indemnities (covering the other side's "
-          "costs when someone sues), liquidated damages or penalties, hiring or soliciting staff, a change of control, dispute "
-          "procedures, ending the contract because of a breach, or questions unrelated to the contract"),
+    (OOS, "None of these: anything else, such as payments, confidentiality (what counts as confidential, how long it must "
+          "be kept secret, who information may be shared or disclosed to), warranties, indemnities (covering the other "
+          "side's costs when someone sues), liquidated damages or penalties, hiring or soliciting staff, a change of "
+          "control, dispute procedures, ending the contract because of a breach, or questions unrelated to the contract"),
 ]
 _LETTERS = "ABCDEFGHIJK"
 _ROUTER_SYSTEM = "You sort questions that people ask about a contract they have uploaded into topics."

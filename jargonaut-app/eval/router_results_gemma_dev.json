@@ -3,13 +3,13 @@
   "split": "dev",
   "clarify_at": 0.25,
   "n": 110,
-  "accuracy": 0.982,
+  "accuracy": 0.991,
   "in_scope": {
     "n": 80,
-    "correct": 0.975,
-    "wrong_topic": 0.013,
+    "correct": 0.988,
+    "wrong_topic": 0.0,
     "said_out_of_scope": 0.013,
-    "clarify": 0.0
+    "clarify": 0.013
   },
   "out_of_scope": {
     "n": 30,
@@ -19,8 +19,12 @@
   },
   "by_method": {
     "gemma": {
-      "n": 79,
-      "correct": 0.987
+      "n": 78,
+      "correct": 1.0
+    },
+    "clarify": {
+      "n": 1,
+      "correct": 1.0
     },
     "out_of_scope": {
       "n": 31,

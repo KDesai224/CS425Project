@@ -6,11 +6,11 @@ to run on this machine's GPU in Docker. It evaluates the fine-tuned adapter
 
 ## Needs
 
-- Docker Desktop running, with the WSL 2 backend and GPU support (as for Grpproj).
-- `E:\CS425\Grpproj` next to this repo. The container reads its test and
+- Docker Desktop running, with the WSL 2 backend and GPU support (as for `gemma-training/`).
+- `../gemma-training/` (in this repository). The container reads its test and
   validation sets and its Hugging Face cache, which already holds Gemma 4 E4B and
   the NLI model, so nothing large is downloaded.
-- The adapter in `grprepo/outputs/e4b-r16-lr0.0002-e2-s42-syn/best/`.
+- The adapter in `outputs/e4b-r16-lr0.0002-e2-s42-syn/best/`.
 
 ## Run
 
@@ -39,7 +39,7 @@ system. When you get there, add `-e EVAL_SPLIT=test` after `run --rm` and change
 `results/val` to `results/test`.
 
 To evaluate a different adapter, set `ADAPTER` to its folder, for example
-`$env:ADAPTER="E:/CS425/Grpproj/outputs/adapters/e4b-r16-lr0.0002-s42/best"` in
+`$env:ADAPTER="<path to the adapter folder>/best"` in
 PowerShell, then delete `results/<split>/predictions.csv` so it regenerates.
 
 ## Output
@@ -54,19 +54,18 @@ Everything goes to `results/<split>/`:
 | `gemma_eval_summary.png` | the three plots |
 | `manual_review_sheet.csv` | 20 random clauses to rate by hand |
 
-The validation run's files are committed in `results/val/`, with the executed
+The validation run's files are in `results/val/`, with the executed
 notebook as `executed.ipynb`. Because `predictions.csv` is reused, running the
-notebook from a fresh clone re-scores those saved rewrites. Delete it first to
+notebook from a fresh copy re-scores those saved rewrites. Delete it first to
 generate new ones.
 
-## Changes from the original notebook
+## Notebook settings
 
-| Change | Why |
+| Setting | Detail |
 |---|---|
-| `BASE_MODEL_ID` is `google/gemma-4-E4B-it` | the adapter was trained on E4B, not 31B |
-| Prompts use Gemma's chat template with the training system prompt (from `Grpproj/jargonaut/common.py`), thinking off | the original used a plain-text prompt the adapter never saw in training |
-| Prompts are not truncated, and `<bos>` is not added twice | truncation cuts the end of the prompt, which is where the model starts answering |
-| Greedy decoding, up to 512 new tokens, batches of 4 sorted longest first | matches how Grpproj generated its validation rewrites, so the numbers are comparable |
-| Paths point to the container mounts; the split comes from `EVAL_SPLIT`; outputs go to `results/<split>/` | so a test run can't reuse validation's cached predictions |
-| NLI falls back to trimming both sides when one sentence is over 512 tokens | Grpproj hit this tokenizer error on long legal sentences |
-| `!pip install` cell removed | the image has the dependencies |
+| `BASE_MODEL_ID` | `google/gemma-4-E4B-it`, the model the adapter was trained on |
+| Prompts | Gemma's chat template with the training system prompt (from `gemma-training/jargonaut/common.py`), thinking off |
+| Truncation | Prompts are not truncated, and `<bos>` is not added twice |
+| Decoding | Greedy, up to 512 new tokens, batches of 4 sorted longest first, as in the training project's generation script |
+| Paths | Container mounts; the split comes from `EVAL_SPLIT`; outputs go to `results/<split>/` |
+| NLI | Trims both sides when one sentence is over 512 tokens |

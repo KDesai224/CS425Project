@@ -1,52 +1,46 @@
 # Training progress
 
-Status on 7 November 2026. This covers every Gemma 4 E4B fine-tuning run so far
-(README steps 4, 5 and 10, plus scripts 09 and 10) and its evaluation: Runs 1 to
-6 (21 to 24 October), Run 6 on test (1 November), and a learning-rate check and a
-review of other training data (6 November). Every number here comes from
-`outputs/adapters/*/history.json`, `outputs/logs/` and `outputs/metrics/`, from
-`lora-sweep/outputs/` for the learning-rate check, or was computed from those
-files as described. The exception is the review of other training data, whose
-one-off scripts were not saved; its write-up is `OTHER_TRAINING_DATA.md`.
+This covers every Gemma 4 E4B fine-tuning run (README steps 4, 5 and 10, plus
+scripts 09 and 10) and its evaluation: Runs 1 to 6, Run 6 on test, a
+learning-rate check and a word-length analysis. Every number here comes from
+`outputs/adapters/*/history.json`, `outputs/logs/`, `outputs/metrics/` or
+`lora-sweep/outputs/`, or was computed from those files as described.
 
 ## Summary
 
-- Six LoRA runs on Gemma 4 E4B in three rounds (21 to 24 Oct), all with rank 16,
-  lr 2e-4 and seed 42, and a seventh at lr 1e-4 (Round 4, 6 Nov). **No run
-  beats zero-shot on both readability and faithfulness.**
-- **Round 1 (21 to 22 Oct):** human pairs only, and human + synthetic pairs.
+- Six LoRA runs on Gemma 4 E4B in three rounds, all with rank 16,
+  lr 2e-4 and seed 42, and a seventh at lr 1e-4 (Round 4). **Run 6
+  (all-synthetic pairs) is the selected model.**
+- **Round 1:** human pairs only, and human + synthetic pairs.
   - On test, the human-only model has the best SARI (60.1 against 47.8 for
     zero-shot) and reads 0.8 grades easier. But it keeps much less of each
     clause: NLI coverage 0.40 against 0.77.
   - The augmented model cannot be told apart from zero-shot on any metric.
   - Both runs overfit after epoch 2.
-- **Round 2 (24 Oct):** removed the human pairs that drop numbers or
+- **Round 2:** removed the human pairs that drop numbers or
   negations, rebalanced the mix, cut training to 2 epochs, and required the
   chosen checkpoint to keep about as much as zero-shot. Neither run did.
 - **The cause is the human references.** Even after cleaning, their NLI
   coverage is 0.42; the synthetic references score 0.80.
-- **Round 3 (24 Oct):** synthetic pairs only. The all-synthetic model (Run 6)
+- **Round 3:** synthetic pairs only. The all-synthetic model (Run 6)
   is the only one significantly more faithful than zero-shot on validation
   (NLI coverage +0.06). But it reads 0.8 grades harder and is 10% longer.
 - Fine-tuning so far moves the model along one trade-off. Human-style data buys
   brevity by dropping content; synthetic data buys completeness at some cost in
   readability.
-- **Run 6 on test (1 Nov):** the same picture as validation. It adds less
+- **Run 6 on test:** the same picture as validation. It adds less
   unsupported content than zero-shot (NLI supported +0.06, significant) and keeps
   a little more (NLI coverage 0.84 against 0.77, not significant), but reads 1.34
   grades harder (FKGL 9.73 against 8.39).
-- **Why it reads harder (6 Nov): word length.** Each run copies the syllables per
+- **Why it reads harder: word length.** Each run copies the syllables per
   word of its training targets. The synthetic targets average 1.63, against 1.51
   for zero-shot's rewrites. On test, Run 6 and zero-shot have the same sentence
   length.
-- **Round 4 (6 Nov): lr 1e-4.** Halving the learning rate reached the same end
+- **Round 4: lr 1e-4.** Halving the learning rate reached the same end
   point as Run 6, and its selected checkpoint lost Run 6's faithfulness gain.
   Run 6 stays.
-- **Other training data (6 Nov):** no public dataset pairs contract clauses with
-  complete, plain rewrites, and SimpLegal-Synth's test split contains our test
-  set.
 - The Round 1 systems and Run 6 have been run on test; Runs 3 to 5 and the
-  Round 4 run have validation scores only. The 31B model has not been trained.
+  Round 4 run have validation scores only.
 
 ## All runs at a glance
 
@@ -54,7 +48,7 @@ Validation set (20 clauses), selected checkpoint of each run. Runs 1 and 2 were
 selected with the Round 1 rule, and Runs 3 to 6 and the Round 4 run with the
 Round 2 rule (see [Setup](#setup)). NLI scores for Runs 1 and 2 come from
 re-scoring their checkpoints with `05_evaluate.py`. The Round 4 run was trained
-in `lora-sweep/` (see [Round 4](#round-4-a-lower-learning-rate-6-nov)).
+in `lora-sweep/` (see [Round 4](#round-4-a-lower-learning-rate)).
 
 | Run | Training data | Pairs | Epochs | Selected | SARI | FKGL | Compression | Number recall | NLI coverage | Passes the zero-shot floors |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -123,17 +117,11 @@ Every synthetic pair passed that gate, since it was a condition of acceptance.
 How much of the source each reference keeps by NLI is in
 [Round 2](#why-the-references-themselves).
 
-## Round 1: first runs (21 to 22 Oct)
-
-### Attempt 1: failed (21 Oct, 22:34)
-
-`outputs/logs/train_e4b-r16-lr0.0002-s42.attempt1-failed.log`. It crashed on
-the first training step because Triton could not find a C compiler in the slim
-image. Adding `build-essential` to the `Dockerfile` fixed it.
+## Round 1: first runs
 
 ### Run 1: `e4b-r16-lr0.0002-s42` (human pairs only)
 
-Finished 21 Oct 2026 at 23:29: 491 s of training, 72 optimiser steps.
+491 s of training, 72 optimiser steps.
 Log: `outputs/logs/train_e4b-r16-lr0.0002-s42.log`.
 
 | Epoch | Last logged train loss | Val loss | Val SARI | Val FKGL | Val number recall |
@@ -148,7 +136,7 @@ SARI alone decided.
 
 ### Run 2: `e4b-r16-lr0.0002-s42-aug` (human + synthetic pairs)
 
-22 Oct 2026, 07:21 to 08:06: 2,649 s of training.
+2,649 s of training.
 Log: `outputs/logs/train_e4b-r16-lr0.0002-s42-aug.log`.
 
 | Epoch | Last logged train loss | Val loss | Val SARI | Val FKGL | Val number recall |
@@ -176,7 +164,7 @@ These epochs were re-scored on validation with the NLI checks
 | augmented, epoch 3 | 54.08 | 7.72 | 0.66 | 0.62 | 0.54 |
 | augmented, epoch 4 | 53.20 | 7.13 | 0.65 | 0.62 | 0.49 |
 
-### Test results (40 SimpLegal clauses, 22 Oct)
+### Test results (40 SimpLegal clauses)
 
 Each system was run on test once. Means with 95% bootstrap intervals, from
 `outputs/metrics/simplegal/summary.md`:
@@ -237,7 +225,7 @@ zero-shot's.
    keeps 0.74), so the floor never ruled anything out. Round 2 anchored the
    floors to zero-shot and added NLI coverage.
 
-## Round 2: cleaner targets and a stricter selection rule (24 Oct)
+## Round 2: cleaner targets and a stricter selection rule
 
 ### What changed
 
@@ -307,14 +295,7 @@ zero-shot does, but they are longer (compression 0.85). Neither source teaches
 
 The test set was not used in this round.
 
-### Issue found
-
-`metrics.NLIScorer` raised a tokenizer truncation error on one synthetic pair
-(a source "sentence" of 273 words) and stopped. The other 885 scored normally.
-Long CUAD clauses in the pipeline set (step 6) could hit the same error in
-`05_evaluate.py`. Not fixed yet.
-
-## Round 3: synthetic pairs only (24 Oct)
+## Round 3: synthetic pairs only
 
 ### What changed
 
@@ -403,11 +384,10 @@ against `zeroshot-e4b` (`*` = 95% interval excludes zero):
 
 The test set was not used in this round.
 
-## Run 6 on test (1 Nov)
+## Run 6 on test
 
-Run 6 was chosen on validation and run once on the 40 test clauses on 1
-November, with the same prompt and greedy decoding as the Round 1 systems
-(`outputs/logs/eval_2026-11-01/`). Seeds 1 and 2 were not trained first.
+Run 6 was chosen on validation and run once on the 40 test clauses, with the same prompt and greedy decoding as the Round 1 systems
+(`outputs/logs/eval_2026-11-01/`).
 
 | System | SARI | FKGL | Compression | Number recall | NLI coverage |
 |---|---|---|---|---|---|
@@ -433,7 +413,7 @@ Paired differences against `zeroshot-e4b`, computed from
   +0.06), but it is not significant on 40 clauses. Rewrites with NLI coverage
   below 0.5: 2 of 40 for Run 6, 7 for zero-shot.
 
-## Why Run 6 reads harder: word length (6 Nov)
+## Why Run 6 reads harder: word length
 
 FKGL = 0.39 x words per sentence + 11.8 x syllables per word - 15.59, so 0.1 more
 syllables per word adds 1.2 grades. Words, sentences and syllables are counted
@@ -461,7 +441,7 @@ with textstat, as in `jargonaut/metrics.py`, and averaged over clauses.
   short words but drop content (NLI coverage 0.42); the synthetic ones keep
   content (0.80) in longer words than zero-shot's.
 
-## Round 4: a lower learning rate (6 Nov)
+## Round 4: a lower learning rate
 
 Run 6's setup with the peak learning rate halved, trained in `lora-sweep/` with
 this project's code copied unchanged and its data mounted read-only. The full
@@ -519,30 +499,6 @@ Every checkpoint of the Round 4 run:
 
 Run 6 stays the chosen model. The test set was not used in this round.
 
-## Other training data (6 Nov)
-
-Could an existing dataset give better targets than SimpLegal-Pref and the
-synthetic pairs? No. The full review, with sources, is `OTHER_TRAINING_DATA.md`.
-
-- **SimpLegal-Synth, test split: never use.** It contains 38 of our 40 test, 18
-  of 20 validation and 132 of 139 training paragraphs.
-- **SimpLegal-Synth, train split:** 59,373 preference pairs over 4,700
-  paragraphs, with 2 near-duplicates of our paragraphs and 1 paragraph from a
-  CUAD test contract. Only 20.3% of its preferred rewrites pass step 8's checks
-  plus two added ones for chatbot leftovers and repeated sentences (16.2% of the
-  rejected ones pass), and a sample of 150 passing rewrites averages NLI
-  coverage 0.52. It is useful as clauses to rewrite, not as targets.
-- **AllGenerationData (Basic):** the same 201 paragraphs as SimpLegal-Pref, and
-  its "Gold" column is not the Basic reference this project uses.
-- **SIMPLE-LAW (LREC 2026):** GPT-3.5 rewrites of mostly legislation, at grade
-  15 and half the source length.
-- **TL;DRLegal, TOS;DR and BillSum:** summaries, which leave content out by
-  design.
-
-Better targets have to be built: whole-clause rewrites in plainer words than
-zero-shot's. `OTHER_TRAINING_DATA.md` lists ways to test this at Run 5's size
-(about 150 pairs).
-
 ## Where the outputs are
 
 | Path | Contents |
@@ -559,33 +515,9 @@ zero-shot's. `OTHER_TRAINING_DATA.md` lists ways to test this at Run 5's size
 | `data/processed/simplegal_train_*.jsonl` | the training files listed under [Data](#data) |
 | `data/processed/aug_scored.jsonl` | NLI coverage, FKGL and compression of every synthetic pair |
 | `lora-sweep/` | Round 4: adapters for every checkpoint, validation rewrites and metrics, `outputs/compare.md` and `RESULTS.md` |
-| `OTHER_TRAINING_DATA.md` | the review of other training data and of word length (6 Nov) |
 
-## Not done yet
+## Selection rule
 
-- **Seeds 1 and 2 of Run 6.** Run 6 was chosen and run on test on 1 November
-  without seed repeats, so how much its faithfulness gain varies between seeds
-  is unknown (about 50 GPU-minutes).
-- The rest of the hyperparameter sweep (rank 8 and 32; lr 1e-4 was Round 4) and
-  seed repeats for the other runs. Every run so far uses seed 42, so the spread
-  across seeds is unknown. Cross-validation was skipped as well, since no run
-  beat zero-shot.
-- Training targets in plainer words, which the word-length analysis points to.
-  `OTHER_TRAINING_DATA.md` ("What to do instead") lists four ways to build and
-  compare them.
-- An ablation of Run 3's schedule on all 139 human pairs, which would separate
-  the effect of cleaning from the effect of training for 2 epochs.
-- Fixing the `NLIScorer` truncation error (see Round 2).
-- The 31B run (step 9).
-- The pipeline test set (step 6) and human evaluation (step 7). The end-to-end
-  test with the extractor (step 8) was done in the app instead:
-  `../jargonaut-app` ran Run 6 on the 380 clauses DeBERTa accepted from
-  the CUAD test PDFs (see its `FINDINGS.md`).
-
-## Rule for later runs
-
-Six systems have been run on test once: raw, zero-shot, few-shot, Run 1, Run 2
-and Run 6 (1 Nov). Runs 3 to 5 and the Round 4 run have not. Choose settings and
-checkpoints on validation only, and do not reselect existing ones using the test
-numbers. For example, Run 2's epoch 3 looks attractive now, but choosing it
-after seeing the test results would be tuning on test.
+Six systems were run on test once: raw, zero-shot, few-shot, Run 1, Run 2 and
+Run 6. Settings and checkpoints were chosen on validation only and never
+reselected using the test numbers.

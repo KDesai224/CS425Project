@@ -1,0 +1,76 @@
+[
+ {
+  "file": "01_datatrec_mutual_nda.pdf",
+  "source": "ContractNLI test split (CC BY 4.0)",
+  "contractnli_id": 157,
+  "original_name": "MUTUAL_NDA.pdf",
+  "url": "https://datatrec.com/wp-content/uploads/2016/07/MUTUAL_NDA.pdf",
+  "words": 856
+ },
+ {
+  "file": "02_bcg_mutual_nda.pdf",
+  "source": "ContractNLI test split (CC BY 4.0)",
+  "contractnli_id": 42,
+  "original_name": "BCG-Mutual-NDA.pdf",
+  "url": "https://pronto-core-cdn.prontomarketing.com/2/wp-content/uploads/sites/1637/2017/02/BCG-Mutual-NDA.pdf",
+  "words": 1349
+ },
+ {
+  "file": "03_singapore_art_museum_nda.pdf",
+  "source": "ContractNLI test split (CC BY 4.0)",
+  "contractnli_id": 301,
+  "original_name": "NonDisclosureAgreementNDASAMITT20190002v2.pdf",
+  "url": "https://www.singaporeartmuseum.sg/-/media/sam/files/tender-docs/sam-itt-2019-0002/nondisclosureagreementndasamitt20190002v2.pdf?la=en&hash=50305AC81EE2D9870A369818A8A14420FCD5B35F",
+  "words": 738
+ },
+ {
+  "file": "04_ualr_university_nda.pdf",
+  "source": "ContractNLI test split (CC BY 4.0)",
+  "contractnli_id": 357,
+  "original_name": "UALR-Standard-Non-disclosure-AgreementTemplate.pdf",
+  "url": "https://ualr.edu/techlaunch/files/2011/10/UALR-Standard-Non-disclosure-AgreementTemplate.pdf",
+  "words": 703
+ },
+ {
+  "file": "05_uk_national_archives_nda.pdf",
+  "source": "ContractNLI test split (CC BY 4.0)",
+  "contractnli_id": 310,
+  "original_name": "non-disclosure-agreement-template.pdf",
+  "url": "https://www.nationalarchives.gov.uk/documents/non-disclosure-agreement-template.pdf",
+  "words": 678
+ },
+ {
+  "file": "06_maryland_procurement_nda.pdf",
+  "source": "ContractNLI test split (CC BY 4.0)",
+  "contractnli_id": 41,
+  "original_name": "Attachment-I-Non-DisclosureAgreementContractor.pdf",
+  "url": "https://procurement.maryland.gov/wp-content/uploads/sites/12/2018/04/Attachment-I-Non-DisclosureAgreementContractor.pdf",
+  "words": 1407
+ },
+ {
+  "file": "07_aspiegel_huawei_nda.pdf",
+  "source": "ContractNLI test split (CC BY 4.0)",
+  "contractnli_id": 36,
+  "original_name": "Aspiegel_NDA_template.pdf",
+  "url": "https://huaweimobileservices.com/wp-content/uploads/2018/02/Aspiegel_NDA_template.pdf",
+  "words": 2020
+ },
+ {
+  "file": "08_street_stream_franchise_nda.pdf",
+  "source": "ContractNLI test split (CC BY 4.0)",
+  "contractnli_id": 227,
+  "original_name": "NDA_Street_Stream_Franchise.pdf",
+  "url": "https://streetstream.co.uk/files/NDA_Street_Stream_Franchise.pdf",
+  "words": 3250
+ },
+ {
+  "file": "09_cuad_control_merit_life_msa.pdf",
+  "source": "CUAD v1 test split (control: in-distribution)",
+  "original_name": "MERITLIFEINSURANCECO_06_19_2020-EX-10.(XIV)-MASTER SERVICES AGREEMENT.PDF"
+ },
+ {
+  "file": "10_cuad_control_biopure_agency.pdf",
+  "source": "CUAD v1 test split (control: in-distribution)",
+  "original_name": "BIOPURECORP_06_30_1999-EX-10.13-AGENCY AGREEMENT.PDF"
+ }
+]

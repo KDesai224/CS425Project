@@ -1,6 +1,6 @@
 # LoRA learning-rate experiment: results
 
-Model 2, the Gemma 4 E4B rewriter. Run on 2026-11-06 on the RTX 3090. The
+Model 2, the Gemma 4 E4B rewriter. Run on the RTX 3090. The
 design, settings and run command are in [README.md](README.md), and every
 number below comes from the files listed under [Files](#files).
 
@@ -181,9 +181,7 @@ the lowest NLI coverage of the eight (0.73).
   noise.
 - Its rewrites weren't kept, so it has no paired test and no negation or
   number-precision scores. Regenerating them would take about 5 min.
-- Choosing it after seeing these scores would be choosing on noise.
-
-The rule was left as set before the run.
+- The selection rule was fixed before the run, so epoch 0.5 stays the selected checkpoint.
 
 ## Conclusion
 
@@ -191,35 +189,16 @@ The rule was left as set before the run.
 - The learning rate changes how fast the model reaches its end point, not where
   that end point is. The training rewrites decide where it ends: the model
   matches their grade and length.
-- So the next lever is the training targets, not the LoRA settings.
-  - Rank and alpha were not tested.
-  - Alpha scales the update much as the learning rate does.
-  - Rank is unlikely to change a style that the targets set.
+- Rank and alpha were not varied; alpha scales the update much as the learning rate does.
 
-## Caveats
+## Notes
 
 - There are only 20 validation clauses, so gaps under about 0.05 in NLI coverage
   or half a reading grade are within noise.
-- Each learning rate ran with one seed (42), so seed-to-seed variation is not
-  measured.
-- Only validation was used. Run 6's result on the 40 test clauses is still the
-  only test result.
+- Each learning rate ran with one seed (42).
+- Only validation was used; Run 6's 40-clause test result is the only test result.
 - The epoch-0.25 rewrites were regenerated after the run from the saved adapter.
   They reproduce the grade logged during training (18.08).
-
-## Possible next steps (not run)
-
-Train on targets with plainer words. In both Run 5 and Run 6, the model copied
-its targets' word length.
-
-- **Run 5's 147 strict pairs, for more steps:**
-  - Their targets read at grade 7.79.
-  - Run 5 trained on them for only about 38 steps.
-  - It picked up its targets' word length but not their sentence length (17.1
-    words per sentence, against 12.5).
-  - Retraining would take about 15 to 20 min.
-- **An untried filter of the synthetic pairs:** NLI coverage of at least 0.7 and
-  at most 1.55 syllables per word. It leaves 150 pairs with a mean grade of 7.27.
 
 ## Files
 

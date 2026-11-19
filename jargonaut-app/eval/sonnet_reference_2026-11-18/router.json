@@ -1,0 +1,219 @@
+{
+ "dev": {
+  "n": 110,
+  "sonnet_accuracy": 0.991,
+  "gemma_letter_accuracy": 0.991,
+  "gemma_app_accuracy": 0.991,
+  "sonnet": {
+   "in_scope_right": 79,
+   "in_scope_n": 80,
+   "in_scope_wrong_topic": 0,
+   "in_scope_said_oos": 1,
+   "oos_rejected": 30,
+   "oos_n": 30
+  },
+  "gemma_letter": {
+   "in_scope_right": 79,
+   "in_scope_n": 80,
+   "in_scope_wrong_topic": 0,
+   "in_scope_said_oos": 1,
+   "oos_rejected": 30,
+   "oos_n": 30
+  },
+  "gemma_app": {
+   "in_scope_right": 79,
+   "in_scope_n": 80,
+   "in_scope_wrong_topic": 0,
+   "in_scope_said_oos": 1,
+   "oos_rejected": 30,
+   "oos_n": 30
+  },
+  "errors": [
+   {
+    "id": "q083",
+    "question": "If I sell my company, does this deal go with it?",
+    "label": "Anti-Assignment",
+    "sonnet": "OUT_OF_SCOPE",
+    "sonnet_ok": false,
+    "gemma_letter": "Anti-Assignment",
+    "gemma_letter_ok": true,
+    "gemma_app": "Anti-Assignment",
+    "gemma_app_ok": true
+   },
+   {
+    "id": "q159",
+    "question": "If my policy lapses halfway through the contract, am I in breach?",
+    "label": "Insurance",
+    "sonnet": "Insurance",
+    "sonnet_ok": true,
+    "gemma_letter": "OUT_OF_SCOPE",
+    "gemma_letter_ok": false,
+    "gemma_app": "OUT_OF_SCOPE",
+    "gemma_app_ok": false
+   }
+  ],
+  "unparsed": 0
+ },
+ "test": {
+  "n": 110,
+  "sonnet_accuracy": 0.991,
+  "gemma_letter_accuracy": 0.964,
+  "gemma_app_accuracy": 0.964,
+  "sonnet": {
+   "in_scope_right": 79,
+   "in_scope_n": 80,
+   "in_scope_wrong_topic": 0,
+   "in_scope_said_oos": 1,
+   "oos_rejected": 30,
+   "oos_n": 30
+  },
+  "gemma_letter": {
+   "in_scope_right": 79,
+   "in_scope_n": 80,
+   "in_scope_wrong_topic": 0,
+   "in_scope_said_oos": 1,
+   "oos_rejected": 27,
+   "oos_n": 30
+  },
+  "gemma_app": {
+   "in_scope_right": 79,
+   "in_scope_n": 80,
+   "in_scope_wrong_topic": 0,
+   "in_scope_said_oos": 1,
+   "oos_rejected": 27,
+   "oos_n": 30
+  },
+  "errors": [
+   {
+    "id": "q080",
+    "question": "Is there a deadline for making a claim if they breach the contract?",
+    "label": "Cap On Liability",
+    "sonnet": "Cap On Liability",
+    "sonnet_ok": true,
+    "gemma_letter": "OUT_OF_SCOPE",
+    "gemma_letter_ok": false,
+    "gemma_app": "OUT_OF_SCOPE",
+    "gemma_app_ok": false
+   },
+   {
+    "id": "q096",
+    "question": "If the other side gets sold to a bigger company, can the buyer just inherit this contract?",
+    "label": "Anti-Assignment",
+    "sonnet": "OUT_OF_SCOPE",
+    "sonnet_ok": false,
+    "gemma_letter": "Anti-Assignment",
+    "gemma_letter_ok": true,
+    "gemma_app": "Anti-Assignment",
+    "gemma_app_ok": true
+   },
+   {
+    "id": "q184",
+    "question": "can I give notice by email or does it have to be sent by post?",
+    "label": "OUT_OF_SCOPE",
+    "sonnet": "OUT_OF_SCOPE",
+    "sonnet_ok": true,
+    "gemma_letter": "Termination For Convenience",
+    "gemma_letter_ok": false,
+    "gemma_app": "Termination For Convenience",
+    "gemma_app_ok": false
+   },
+   {
+    "id": "q186",
+    "question": "If they give another customer a better price, do we get that price too?",
+    "label": "OUT_OF_SCOPE",
+    "sonnet": "OUT_OF_SCOPE",
+    "sonnet_ok": true,
+    "gemma_letter": "Exclusivity",
+    "gemma_letter_ok": false,
+    "gemma_app": "Exclusivity",
+    "gemma_app_ok": false
+   },
+   {
+    "id": "q194",
+    "question": "Can they change the terms of the contract without my consent?",
+    "label": "OUT_OF_SCOPE",
+    "sonnet": "OUT_OF_SCOPE",
+    "sonnet_ok": true,
+    "gemma_letter": "Termination For Convenience",
+    "gemma_letter_ok": false,
+    "gemma_app": "Termination For Convenience",
+    "gemma_app_ok": false
+   }
+  ],
+  "unparsed": 0
+ },
+ "fictional": {
+  "sonnet": {
+   "in_scope_right": 38,
+   "in_scope_n": 40,
+   "oos_rejected": 20,
+   "oos_n": 20
+  },
+  "gemma_letter": {
+   "in_scope_right": 38,
+   "in_scope_n": 40,
+   "oos_rejected": 19,
+   "oos_n": 20
+  },
+  "gemma_app": {
+   "in_scope_right": 38,
+   "in_scope_n": 40,
+   "oos_rejected": 19,
+   "oos_n": 20
+  },
+  "errors": [
+   {
+    "i": 1,
+    "doc": "doc_a",
+    "question": "if I bail out early do I have to pay some kind of penalty?",
+    "expected": "Termination For Convenience",
+    "sonnet": "OUT_OF_SCOPE",
+    "sonnet_ok": false,
+    "gemma_letter": "Termination For Convenience",
+    "gemma_letter_ok": true,
+    "gemma_app": "Termination For Convenience",
+    "gemma_app_ok": true,
+    "gemma_clarified": null
+   },
+   {
+    "i": 7,
+    "doc": "doc_b",
+    "question": "if we get bought out, does the deal carry over to the new owner?",
+    "expected": "Anti-Assignment",
+    "sonnet": "OUT_OF_SCOPE",
+    "sonnet_ok": false,
+    "gemma_letter": "OUT_OF_SCOPE",
+    "gemma_letter_ok": false,
+    "gemma_app": "out_of_scope",
+    "gemma_app_ok": false,
+    "gemma_clarified": null
+   },
+   {
+    "i": 18,
+    "doc": "doc_d",
+    "question": "once I pay, do I actually own the artwork?",
+    "expected": "Ip Ownership Assignment",
+    "sonnet": "Ip Ownership Assignment",
+    "sonnet_ok": true,
+    "gemma_letter": "OUT_OF_SCOPE",
+    "gemma_letter_ok": false,
+    "gemma_app": "out_of_scope",
+    "gemma_app_ok": false,
+    "gemma_clarified": null
+   },
+   {
+    "i": 52,
+    "doc": "doc_i",
+    "question": "how long are the trays guaranteed for?",
+    "expected": "OUT_OF_SCOPE",
+    "sonnet": "OUT_OF_SCOPE",
+    "sonnet_ok": true,
+    "gemma_letter": "Expiration Date",
+    "gemma_letter_ok": false,
+    "gemma_app": "Expiration Date",
+    "gemma_app_ok": false,
+    "gemma_clarified": null
+   }
+  ]
+ }
+}

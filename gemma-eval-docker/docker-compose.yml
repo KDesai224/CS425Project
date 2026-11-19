@@ -7,11 +7,11 @@ services:
       # This folder: the notebook, and results/ for everything it writes
       - .:/workspace
       # Test and validation sets from the training project
-      - ${GRPPROJ:-../../Grpproj}/data/processed:/data:ro
+      - ${GRPPROJ:-../gemma-training}/data/processed:/data:ro
       # The trained adapter (Run 6, selected checkpoint) copied into this repo
       - ${ADAPTER:-../outputs/e4b-r16-lr0.0002-e2-s42-syn/best}:/adapter:ro
       # Gemma 4 E4B and the NLI model are already downloaded here (16 GB), so nothing is fetched again
-      - ${GRPPROJ:-../../Grpproj}/.cache/huggingface:/hf-cache
+      - ${GRPPROJ:-../gemma-training}/.cache/huggingface:/hf-cache
     environment:
       - HF_HOME=/hf-cache
       - HF_TOKEN=${HF_TOKEN:-}

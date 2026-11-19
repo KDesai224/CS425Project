@@ -5,6 +5,10 @@
     python ask.py contract.pdf                                      interactive conversation
     python ask.py contract.pdf "Which law applies?" --json          the full answer as JSON
     python ask.py contract.pdf --no-gemma ...                       skip Gemma (clauses only, faster start)
+    python ask.py contract.pdf --topic Insurance --plain            Run 6's plain-English clause instead of an answer
+
+Each reply prints the answer, the check it passed, and the clauses and definitions it
+was drawn from (see CHANGES.md for the answer step).
 """
 import argparse
 import json
@@ -28,22 +32,34 @@ def show(answer, as_json=False):
         score = f"score {conf['score']} vs threshold {conf['threshold']}{prob}" if conf.get("score") is not None else ""
         print(f"[{a['topic']}] {score}")
     if a["kind"] == "answer":
-        print("In plain English:"); print(wrap(a["rewrite"]))
+        print("Answer:" if a["answer"] else "In plain English:"); print(wrap(a["message"]))
+        for note in a.get("caution") or []:
+            print(f"  (note: {note.replace('_', ' ')})")
     elif a["kind"] == "unchecked":
         print("WARNING:", a["message"])
+        if a["answer"]:
+            print("Answer that was held back:"); print(wrap(a["answer"]))
     else:
         print(a["message"])
-    if a["clause"]:
-        print("From the contract:"); print(wrap(a["clause"]))
-        where = " > ".join(a["section"] or []) or "section not found"
-        pages = ", ".join(map(str, a["pages"])) if a["pages"] else "n/a"
+    if a["answer_checks"]:
+        c = a["answer_checks"]
+        support = ", ".join(f"{s:.2f}" for s in c.get("support", []))
+        print(f"Answer check: {c['verdict']} {c.get('reasons', [])}" + (f"; support per sentence {support}" if support else ""))
+    if a["suggestions"]:
+        print("You could ask:", "; ".join(s["question"] for s in a["suggestions"]))
+    for e in a["evidence"] or ([{"clause": a["clause"], "section": a["section"], "pages": a["pages"]}] if a["clause"] else []):
+        print("From the contract:"); print(wrap(e["clause"]))
+        where = " > ".join(e["section"] or []) or "section not found"
+        pages = ", ".join(map(str, e["pages"])) if e["pages"] else "n/a"
         print(f"  ({where}; page {pages})")
+    for d in a["definitions"] or []:
+        print("Definition:"); print(wrap(d["text"]))
     if a["checks"] and "numbers" in a["checks"]:
         c = a["checks"]
         cov = c["nli"].get("nli_coverage")
-        print(f"Checks: numbers {'ok' if c['numbers']['passed'] else 'FAILED'}, negation "
+        print(f"Checks ({c.get('verdict', '?')}): numbers {'ok' if c['numbers']['passed'] else 'FAILED'}, negation "
               f"{'ok' if c['negation']['passed'] else 'FAILED'}, NLI coverage "
-              f"{'n/a' if cov is None else f'{cov:.2f}'} ({'ok' if c['nli']['passed'] else 'FAILED'})")
+              f"{'n/a' if cov is None else f'{cov:.2f}'} ({'ok' if c['nli']['passed'] else 'low'})")
         if a["kind"] == "unchecked" and a["rewrite"]:
             print("Rewrite that failed the checks:"); print(wrap(a["rewrite"]))
     if a["timings"]:
@@ -57,6 +73,7 @@ def main():
     parser.add_argument("--topic", choices=CATEGORIES, help="answer this category directly")
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--no-gemma", action="store_true")
+    parser.add_argument("--plain", action="store_true", help="with --topic: Run 6's plain-English clause, not an answer")
     args = parser.parse_args()
 
     from jargonaut.pipeline import Conversation, Jargonaut, open_contract
@@ -70,8 +87,15 @@ def main():
         print("  note:", w, file=sys.stderr)
     system = Jargonaut(load_simplifier=not args.no_gemma, log=lambda m: print(m, file=sys.stderr))
     conversation = Conversation(system, contract)
-    if args.topic:
-        show(conversation.reply_category(args.topic), args.json)
+    if args.topic and args.plain:
+        _, extraction = system.extraction_for(contract, args.topic)
+        if not extraction.accepted:
+            print(f"\nNo accepted clause for {args.topic}.")
+        else:
+            show(system.explain(contract, extraction.best, extraction,
+                                {"category": args.topic, "topic": TOPIC_LABELS[args.topic]}), args.json)
+    elif args.topic:
+        show(conversation.reply_category(args.topic, " ".join(args.question) or None), args.json)
     elif args.question:
         show(conversation.reply(" ".join(args.question)), args.json)
     else:

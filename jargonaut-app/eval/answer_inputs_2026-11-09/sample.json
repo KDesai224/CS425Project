@@ -1,0 +1,282 @@
+[
+ {
+  "contract_id": "cuad_340",
+  "category": "Governing Law"
+ },
+ {
+  "contract_id": "cuad_089",
+  "category": "Governing Law"
+ },
+ {
+  "contract_id": "cuad_159",
+  "category": "Governing Law"
+ },
+ {
+  "contract_id": "cuad_293",
+  "category": "Governing Law"
+ },
+ {
+  "contract_id": "cuad_067",
+  "category": "Governing Law"
+ },
+ {
+  "contract_id": "cuad_457",
+  "category": "Governing Law"
+ },
+ {
+  "contract_id": "cuad_485",
+  "category": "Governing Law"
+ },
+ {
+  "contract_id": "cuad_201",
+  "category": "Expiration Date"
+ },
+ {
+  "contract_id": "cuad_503",
+  "category": "Expiration Date"
+ },
+ {
+  "contract_id": "cuad_345",
+  "category": "Expiration Date"
+ },
+ {
+  "contract_id": "cuad_189",
+  "category": "Expiration Date"
+ },
+ {
+  "contract_id": "cuad_435",
+  "category": "Expiration Date"
+ },
+ {
+  "contract_id": "cuad_252",
+  "category": "Expiration Date"
+ },
+ {
+  "contract_id": "cuad_263",
+  "category": "Expiration Date"
+ },
+ {
+  "contract_id": "cuad_067",
+  "category": "Renewal Term"
+ },
+ {
+  "contract_id": "cuad_293",
+  "category": "Renewal Term"
+ },
+ {
+  "contract_id": "cuad_410",
+  "category": "Renewal Term"
+ },
+ {
+  "contract_id": "cuad_331",
+  "category": "Renewal Term"
+ },
+ {
+  "contract_id": "cuad_420",
+  "category": "Renewal Term"
+ },
+ {
+  "contract_id": "cuad_486",
+  "category": "Renewal Term"
+ },
+ {
+  "contract_id": "cuad_330",
+  "category": "Renewal Term"
+ },
+ {
+  "contract_id": "cuad_082",
+  "category": "Termination For Convenience"
+ },
+ {
+  "contract_id": "cuad_332",
+  "category": "Termination For Convenience"
+ },
+ {
+  "contract_id": "cuad_058",
+  "category": "Termination For Convenience"
+ },
+ {
+  "contract_id": "cuad_410",
+  "category": "Termination For Convenience"
+ },
+ {
+  "contract_id": "cuad_442",
+  "category": "Termination For Convenience"
+ },
+ {
+  "contract_id": "cuad_321",
+  "category": "Termination For Convenience"
+ },
+ {
+  "contract_id": "cuad_331",
+  "category": "Termination For Convenience"
+ },
+ {
+  "contract_id": "cuad_189",
+  "category": "Cap On Liability"
+ },
+ {
+  "contract_id": "cuad_284",
+  "category": "Cap On Liability"
+ },
+ {
+  "contract_id": "cuad_292",
+  "category": "Cap On Liability"
+ },
+ {
+  "contract_id": "cuad_390",
+  "category": "Cap On Liability"
+ },
+ {
+  "contract_id": "cuad_187",
+  "category": "Cap On Liability"
+ },
+ {
+  "contract_id": "cuad_332",
+  "category": "Cap On Liability"
+ },
+ {
+  "contract_id": "cuad_443",
+  "category": "Cap On Liability"
+ },
+ {
+  "contract_id": "cuad_348",
+  "category": "Anti-Assignment"
+ },
+ {
+  "contract_id": "cuad_095",
+  "category": "Anti-Assignment"
+ },
+ {
+  "contract_id": "cuad_445",
+  "category": "Anti-Assignment"
+ },
+ {
+  "contract_id": "cuad_359",
+  "category": "Anti-Assignment"
+ },
+ {
+  "contract_id": "cuad_187",
+  "category": "Anti-Assignment"
+ },
+ {
+  "contract_id": "cuad_075",
+  "category": "Anti-Assignment"
+ },
+ {
+  "contract_id": "cuad_159",
+  "category": "Anti-Assignment"
+ },
+ {
+  "contract_id": "cuad_201",
+  "category": "Non-Compete"
+ },
+ {
+  "contract_id": "cuad_330",
+  "category": "Non-Compete"
+ },
+ {
+  "contract_id": "cuad_445",
+  "category": "Non-Compete"
+ },
+ {
+  "contract_id": "cuad_345",
+  "category": "Non-Compete"
+ },
+ {
+  "contract_id": "cuad_488",
+  "category": "Non-Compete"
+ },
+ {
+  "contract_id": "cuad_170",
+  "category": "Non-Compete"
+ },
+ {
+  "contract_id": "cuad_461",
+  "category": "Non-Compete"
+ },
+ {
+  "contract_id": "cuad_360",
+  "category": "Exclusivity"
+ },
+ {
+  "contract_id": "cuad_503",
+  "category": "Exclusivity"
+ },
+ {
+  "contract_id": "cuad_330",
+  "category": "Exclusivity"
+ },
+ {
+  "contract_id": "cuad_232",
+  "category": "Exclusivity"
+ },
+ {
+  "contract_id": "cuad_435",
+  "category": "Exclusivity"
+ },
+ {
+  "contract_id": "cuad_075",
+  "category": "Exclusivity"
+ },
+ {
+  "contract_id": "cuad_390",
+  "category": "Exclusivity"
+ },
+ {
+  "contract_id": "cuad_293",
+  "category": "Ip Ownership Assignment"
+ },
+ {
+  "contract_id": "cuad_201",
+  "category": "Ip Ownership Assignment"
+ },
+ {
+  "contract_id": "cuad_359",
+  "category": "Ip Ownership Assignment"
+ },
+ {
+  "contract_id": "cuad_170",
+  "category": "Ip Ownership Assignment"
+ },
+ {
+  "contract_id": "cuad_445",
+  "category": "Ip Ownership Assignment"
+ },
+ {
+  "contract_id": "cuad_332",
+  "category": "Ip Ownership Assignment"
+ },
+ {
+  "contract_id": "cuad_173",
+  "category": "Ip Ownership Assignment"
+ },
+ {
+  "contract_id": "cuad_410",
+  "category": "Insurance"
+ },
+ {
+  "contract_id": "cuad_194",
+  "category": "Insurance"
+ },
+ {
+  "contract_id": "cuad_461",
+  "category": "Insurance"
+ },
+ {
+  "contract_id": "cuad_137",
+  "category": "Insurance"
+ },
+ {
+  "contract_id": "cuad_490",
+  "category": "Insurance"
+ },
+ {
+  "contract_id": "cuad_017",
+  "category": "Insurance"
+ },
+ {
+  "contract_id": "cuad_442",
+  "category": "Insurance"
+ }
+]

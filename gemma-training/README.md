@@ -8,14 +8,14 @@ single 24 GB GPU (RTX 3090).
 It covers Stage 3 of the proposal only. BM25 retrieval and the DeBERTa extractor
 are separate; step 8 shows how their output plugs in.
 
-> **In this repo.** This folder is the team's Gemma project folder, which other
-> files call `Grpproj`. Git holds the code, configs and Docker setup, the
-> write-ups (`TRAINING_PROGRESS.md`, `OTHER_TRAINING_DATA.md`) and the run
-> records in `outputs/`: training and evaluation logs, metrics, predictions, and
-> each run's `history.json` and `best/adapter_config.json`. The datasets
-> (`data/`, including the synthetic pairs from step 10), the model cache
-> (`.cache/`) and the adapter weights are not in git. The Round 4
-> learning-rate check is in `lora-sweep/`.
+> **In this submission.** This folder is the team's Gemma project folder, which other
+> files call `Grpproj`. It holds the code, configs and Docker setup, the
+> write-up (`TRAINING_PROGRESS.md`) and the run records in `outputs/`: training
+> and evaluation logs, metrics, predictions, and each run's `history.json` and
+> `best/adapter_config.json`. The training data is in `data/processed/`
+> (SimpLegal splits and the synthetic pairs from step 10) and
+> `data/raw/SimpLegalPref.xlsx`. The model cache (`.cache/`) and the adapter
+> weights are not included. The Round 4 learning-rate check is in `lora-sweep/`.
 
 ## What is in here
 
@@ -37,7 +37,6 @@ are separate; step 8 shows how their output plugs in.
 | `scripts/09_clean_human_pairs.py` | Drop human pairs whose reference loses a number or negation; build cleaned training files |
 | `scripts/10_build_synthetic_sets.py` | Score synthetic pairs for NLI coverage; build synthetic-only training files |
 | `TRAINING_PROGRESS.md` | Runs so far, their scores, and what they show |
-| `OTHER_TRAINING_DATA.md` | The review of other training data and of word length (6 Nov) |
 | `lora-sweep/` | Round 4: Run 6's setup at learning rate 1e-4, with its own README and `RESULTS.md` |
 
 Folders created as you go: `data/` (datasets) and `.cache/` (model weights),
@@ -131,6 +130,14 @@ between them come from the model, not the prompt.
 docker compose run --rm jargonaut python scripts/03_train.py --config configs/e4b.yaml
 ```
 
+**Run 6 (the adapter the app uses):** the synthetic rewrites, two epochs, a checkpoint every half epoch:
+
+```powershell
+docker compose run --rm jargonaut python scripts/03_train.py --config configs/e4b.yaml --epochs 2 --evals-per-epoch 2 --train-file data/processed/simplegal_train_syn.jsonl
+```
+
+It writes `outputs/adapters/e4b-r16-lr0.0002-e2-s42-syn/`; `best/` inside it is the adapter the app loads.
+
 What the script does:
 
 1. Loads Gemma in 4-bit (NF4, double quantisation, bf16 compute).
@@ -195,9 +202,8 @@ The research question is answered by comparing `ft-...` with `raw`: readability
 Always read `fkgl` together with `compression` and `nli_coverage`, because a
 rewrite can look simpler just by leaving things out.
 
-The rule-based and NLI checks are approximations. `per_item.csv` lists every
-item's scores; sort it by `number_recall` or `nli_contradicted` to find the
-failures worth reading by hand for the error analysis.
+`per_item.csv` lists every item's scores; sort it by `number_recall` or
+`nli_contradicted` to find the items worth reading by hand for the error analysis.
 
 ## Step 6: repeat on the pipeline set
 
@@ -329,6 +335,5 @@ was run on real examples), prompt construction and loss masking against the
 real Gemma 4 tokenizer, and the training, generation, evaluation and human-eval
 scripts on a tiny randomly initialised Gemma 4 model.
 
-Since then, the Docker build, 4-bit loading, and E4B training and evaluation
-have been run on the GPU (October 2026); see `TRAINING_PROGRESS.md`. The 31B
-run has not been tried yet.
+The Docker build, 4-bit loading, and E4B training and evaluation have been run
+on the GPU; see `TRAINING_PROGRESS.md`.

@@ -13,7 +13,8 @@ labels in eval/fictional/gold.jsonl. The PDFs are read under neutral names
               contract's own clause was found, and whether any accepted answer sits on a
               sentence that only denies the category (the labelled near-misses)
   questions   plain-English questions (eval/fictional/questions.jsonl) through the whole
-              app: router, extraction, Gemma rewrite and checks, as a user would get them
+              app: router, extraction, the answer step and its check, as a user would get
+              them (before 2026-11-09: the Gemma rewrite and its checks; summary key "rewrites")
   agreement   how often the two annotators agreed, from gold_a.jsonl and gold_b.jsonl
 
     python scripts/eval_fictional.py [--no-gemma] [--dir eval/fictional]
@@ -235,22 +236,24 @@ def main():
                 row["gold_present"] = bool(g["spans"])
                 row["evidence_ok"] = (bool(ext and ext.accepted and overlaps(ext.best.start, ext.best.end, ranges))
                                       if g["spans"] else ans.kind == "no_evidence")
-                if ans.kind in ("answer", "unchecked") and ans.checks:
-                    row.update(checks_passed=ans.checks.get("passed"),
-                               nli_coverage=ans.checks.get("nli", {}).get("nli_coverage"),
-                               clause=ans.clause, rewrite=ans.rewrite)
+                if ans.kind in ("answer", "unchecked") and ans.answer_checks:
+                    # the answer step (since 2026-11-09): pass / flag are shown, fail / declined show the clauses
+                    row.update(answer_verdict=ans.answer_checks.get("verdict"), answer=ans.answer,
+                               answer_support=ans.answer_checks.get("support"), clause=ans.clause,
+                               clauses=len(ans.evidence or []))
             questions.append(row)
             print(f"[{q['doc']}] {routed!s:28} {'ok ' if route_ok else 'BAD'} {ans.kind:12} {q['question']}", flush=True)
         ins = [r for r in questions if r["expected"] != "none"]
         oos = [r for r in questions if r["expected"] == "none"]
-        shown = [r for r in ins if "checks_passed" in r]
+        answered = [r for r in ins if "answer_verdict" in r]
         summary["questions"] = {
             "n": len(questions),
             "in_scope": {"n": len(ins), "routed_right": sum(r["route_ok"] for r in ins),
                          "via_clarification": sum(bool(r["clarified"]) for r in ins),
                          "right_evidence": sum(bool(r.get("evidence_ok")) for r in ins)},
             "out_of_scope": {"n": len(oos), "rejected": sum(r["route_ok"] for r in oos)},
-            "rewrites": {"n": len(shown), "checks_passed": sum(bool(r["checks_passed"]) for r in shown)},
+            "answers": {"n": len(answered),
+                        **{v: sum(r["answer_verdict"] == v for r in answered) for v in ("pass", "flag", "fail", "declined")}},
             "seconds_mean": round(sum(r["t_total"] for r in questions) / len(questions), 2) if questions else None,
         }
 

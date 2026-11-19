@@ -1,8 +1,8 @@
 # LoRA learning-rate experiment (Model 2, Gemma 4 E4B)
 
-> In this repo the experiment sits inside the Gemma training project, so
+> In this submission the experiment sits inside the Gemma training project, so
 > "Grpproj" in these files means the parent folder, `gemma-training/`. The
-> adapter weights are not committed; their `history.json` and
+> adapter weights are not included; their `history.json` and
 > `best/adapter_config.json` are.
 
 Does a gentler learning rate keep more of zero-shot Gemma's readability while
@@ -40,7 +40,7 @@ folder that holds them if it is elsewhere. From this folder:
 docker compose run --rm lora bash scripts/run_lr_experiment.sh
 ```
 
-It takes about 40 minutes on the RTX 3090 (the 2026-11-06 run took 33):
+It takes about 40 minutes on the RTX 3090 (the saved run took 33):
 
 - model loading: 1 min
 - 222 training steps: about 16 min
@@ -64,7 +64,7 @@ Only the 20 validation clauses are used. The 40 test clauses are left untouched,
 so the run is not chosen on test. With 20 clauses, gaps under about 0.05 in NLI
 coverage or half a reading grade are within noise.
 
-## Results (run on 2026-11-06)
+## Results
 
 The halved learning rate does not beat Run 6. The checkpoint rule picked epoch
 0.5. The full write-up is in [RESULTS.md](RESULTS.md): every checkpoint, all

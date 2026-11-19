@@ -9,7 +9,9 @@ trained on) and every one of the 10 categories, this runs the app's steps 1 and 
               side by side with the same model on CUAD's text (test_preds.jsonl): the
               difference is what reading the PDF costs
   rewrite     for accepted answers: share passing each check, reading grade before and
-              after, length ratio, and time per step
+              after, length ratio, and time per step (Run 6's plain-English clause)
+  answers     with --answers: the answer step (answer.py) on each accepted topic, asked the
+              topic's suggested question: verdicts of its check, length, reading grade, time
 
 Gold spans are offsets into CUAD's text. They are located in our text by matching
 letters and digits only, so whitespace, quotes, line-break hyphens and removed page
@@ -31,7 +33,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from jargonaut.checks import fkgl
-from jargonaut.config import CATEGORIES, CUAD_QUESTIONS, DEBERTA_RUN, TOPIC_LABELS
+from jargonaut.config import (ANSWER_MAX_CLAUSES, CATEGORIES, CUAD_QUESTIONS, DEBERTA_RUN, SUGGESTED_QUESTIONS,
+                              TOPIC_LABELS)
 from jargonaut.pipeline import Jargonaut, open_contract
 
 PREP = Path("/data/prep/outputs")
@@ -109,6 +112,9 @@ def main():
     parser.add_argument("--contracts", type=int, default=0, help="only the first N test contracts (0 = all)")
     parser.add_argument("--gemma-contracts", type=int, default=0,
                         help="run steps 5-7 (Gemma + checks) on the accepted answers of the first N contracts (-1 = all)")
+    parser.add_argument("--answers", action="store_true",
+                        help="with --gemma-contracts, also run the answer step on each accepted topic, asking the "
+                             "topic's suggested question (config.SUGGESTED_QUESTIONS)")
     parser.add_argument("--out", default="eval/end_to_end")
     args = parser.parse_args()
     out_dir = Path(args.out)
@@ -172,12 +178,24 @@ def main():
                     row.update(kind=answer.kind, clause_words=len(answer.clause.split()),
                                rewrite_words=len((answer.rewrite or "").split()),
                                fkgl_clause=fkgl(answer.clause), fkgl_rewrite=fkgl(answer.rewrite or ""),
-                               checks_passed=c.get("passed"), numbers_ok=c.get("numbers", {}).get("passed"),
+                               verdict=c.get("verdict"), checks_passed=c.get("passed"), numbers_ok=c.get("numbers", {}).get("passed"),
                                negation_ok=c.get("negation", {}).get("passed"), negation_applies=c.get("negation", {}).get("kept") is not None,
                                nli_coverage=c.get("nli", {}).get("nli_coverage"), nli_ok=c.get("nli", {}).get("passed"),
                                t_gemma=round(answer.timings.get("gemma", 0), 2), t_checks=round(answer.timings.get("checks", 0), 2))
+                    answered = None
+                    if args.answers:
+                        # the answer step, asked the topic's suggested question, as a suggestion button does
+                        spans = [best] + extraction.alternatives[:ANSWER_MAX_CLAUSES - 1]
+                        answered = system.answer_spans(contract, SUGGESTED_QUESTIONS[category], spans, extraction, base)
+                        ac = answered.answer_checks or {}
+                        text = answered.answer or ""
+                        row.update(answer_verdict=ac.get("verdict"), answer_clauses=len(answered.evidence or []),
+                                   answer_words=len(text.split()),
+                                   fkgl_answer=fkgl(text) if text and ac.get("verdict") != "declined" else None,
+                                   t_answer=round(answered.timings.get("answer", 0), 2))
                     if len(examples) < 40:
-                        examples.append({"contract_id": cid, "category": category, "hit": hit, **answer.to_dict()})
+                        examples.append({"contract_id": cid, "category": category, "hit": hit, **answer.to_dict(),
+                                         "answer_step": answered.to_dict() if answered else None})
             rows.append(row)
         found_n = sum(1 for l in located_all if l)
         docs.append({"contract_id": cid, "pdf": pdfs[cid].name, "pages": doc.n_pages, "words": len(doc.text.split()),
@@ -216,6 +234,9 @@ def main():
     if explained:
         summary["rewrites"] = {
             "n": len(explained),
+            # the gate's verdicts: pass = shown, flag = shown with a note, fail = original clause instead
+            "verdicts": {v: sum(r["verdict"] == v for r in explained) for v in ("pass", "flag", "fail")},
+            "shown": mean([float(r["verdict"] != "fail") for r in explained]),
             "all_checks_passed": mean([float(r["checks_passed"]) for r in explained]),
             "numbers_passed": mean([float(r["numbers_ok"]) for r in explained]),
             "negation_passed": mean([float(r["negation_ok"]) for r in explained]),
@@ -231,6 +252,19 @@ def main():
                 "n": sum(r["hit"] for r in explained),
                 "all_checks_passed": mean([float(r["checks_passed"]) for r in explained if r["hit"]]),
             },
+        }
+    answered = [r for r in rows if "answer_verdict" in r]
+    if answered:
+        summary["answers"] = {
+            "n": len(answered),
+            # pass = shown, flag = shown with a note, fail / declined = the clauses are shown instead
+            "verdicts": {v: sum(r["answer_verdict"] == v for r in answered) for v in ("pass", "flag", "fail", "declined")},
+            "shown": mean([float(r["answer_verdict"] in ("pass", "flag")) for r in answered]),
+            "clauses_mean": mean([r["answer_clauses"] for r in answered]),
+            "words_mean": mean([r["answer_words"] for r in answered if r["answer_verdict"] != "declined"]),
+            "fkgl_mean": mean([r["fkgl_answer"] for r in answered if r["fkgl_answer"] is not None]),
+            "seconds_mean": mean([r["t_answer"] for r in answered]),
+            "on_correct_spans_shown": mean([float(r["answer_verdict"] in ("pass", "flag")) for r in answered if r["hit"]]),
         }
     (out_dir / "summary.json").write_text(json.dumps(summary, indent=2))
     print(json.dumps(summary, indent=2))

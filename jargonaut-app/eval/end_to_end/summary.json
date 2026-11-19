@@ -6,7 +6,7 @@
     "headings_mean": 68.49,
     "contracts_without_headings": 0,
     "gold_located": 0.998,
-    "seconds_mean": 0.058
+    "seconds_mean": 0.11
   },
   "retrieval_gold_in_top10": 0.901,
   "extraction_from_pdf": {
@@ -25,25 +25,46 @@
     "recall": 0.84,
     "span_hit": 0.822
   },
-  "extraction_seconds_mean": 0.184,
+  "extraction_seconds_mean": 0.176,
   "accepted_with_section": 1.0,
   "accepted_with_pages": 1.0,
   "rewrites": {
     "n": 380,
-    "all_checks_passed": 0.537,
-    "numbers_passed": 0.937,
-    "negation_passed": 0.958,
-    "negation_passed_when_negated": 0.942,
-    "nli_passed": 0.584,
-    "nli_coverage_mean": 0.741,
-    "fkgl_clause_mean": 18.915,
-    "fkgl_rewrite_mean": 8.316,
-    "length_ratio_mean": 0.832,
-    "seconds_gemma_mean": 12.083,
-    "seconds_checks_mean": 0.105,
+    "verdicts": {
+      "pass": 258,
+      "flag": 60,
+      "fail": 62
+    },
+    "shown": 0.837,
+    "all_checks_passed": 0.679,
+    "numbers_passed": 0.971,
+    "negation_passed": 0.963,
+    "negation_passed_when_negated": 0.948,
+    "nli_passed": 0.718,
+    "nli_coverage_mean": 0.867,
+    "fkgl_clause_mean": 19.219,
+    "fkgl_rewrite_mean": 8.258,
+    "length_ratio_mean": 0.848,
+    "seconds_gemma_mean": 10.386,
+    "seconds_checks_mean": 0.095,
     "on_correct_spans": {
       "n": 363,
-      "all_checks_passed": 0.526
+      "all_checks_passed": 0.678
     }
+  },
+  "answers": {
+    "n": 380,
+    "verdicts": {
+      "pass": 289,
+      "flag": 72,
+      "fail": 11,
+      "declined": 8
+    },
+    "shown": 0.95,
+    "clauses_mean": 1.179,
+    "words_mean": 38.809,
+    "fkgl_mean": 12.782,
+    "seconds_mean": 3.561,
+    "on_correct_spans_shown": 0.959
   }
 }

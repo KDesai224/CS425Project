@@ -1,0 +1,235 @@
+{
+ "cuad": {
+  "rewrites": {
+   "gemma_run6": {
+    "n": 380,
+    "verdicts": {
+     "pass": 258,
+     "fail": 62,
+     "flag": 60
+    },
+    "shown_pct": 83.7,
+    "pass_pct": 67.9,
+    "numbers_ok_pct": 97.1,
+    "negation_ok_when_negated_pct": 94.8,
+    "nli_coverage_mean": 0.867,
+    "fkgl_clause_mean": 19.219,
+    "fkgl_rewrite_mean": 8.258,
+    "fkgl_rewrite_median": 8.203,
+    "length_ratio_mean": 0.848,
+    "on_correct_spans_pass_pct": 67.8
+   },
+   "sonnet": {
+    "n": 380,
+    "verdicts": {
+     "pass": 304,
+     "fail": 67,
+     "flag": 9
+    },
+    "shown_pct": 82.4,
+    "pass_pct": 80.0,
+    "numbers_ok_pct": 90.3,
+    "negation_ok_when_negated_pct": 95.9,
+    "nli_coverage_mean": 0.963,
+    "fkgl_clause_mean": 19.219,
+    "fkgl_rewrite_mean": 9.797,
+    "fkgl_rewrite_median": 9.484,
+    "length_ratio_mean": 0.953,
+    "on_correct_spans_pass_pct": 79.6
+   },
+   "paired": {
+    "verdicts_gemma_x_sonnet": {
+     "pass>pass": 216,
+     "fail>fail": 20,
+     "fail>pass": 41,
+     "pass>fail": 39,
+     "flag>pass": 47,
+     "flag>fail": 8,
+     "flag>flag": 5,
+     "pass>flag": 3,
+     "fail>flag": 1
+    },
+    "fkgl_rewrite_sonnet_minus_gemma": {
+     "n": 380,
+     "mean": 1.54,
+     "ci95": [
+      1.314,
+      1.791
+     ]
+    },
+    "nli_coverage_sonnet_minus_gemma": {
+     "n": 380,
+     "mean": 0.096,
+     "ci95": [
+      0.075,
+      0.119
+     ]
+    },
+    "length_ratio_sonnet_minus_gemma": {
+     "n": 380,
+     "mean": 0.105,
+     "ci95": [
+      0.093,
+      0.117
+     ]
+    },
+    "shown_sonnet_minus_gemma": {
+     "n": 380,
+     "mean": -0.013,
+     "ci95": [
+      -0.063,
+      0.034
+     ]
+    }
+   }
+  },
+  "answers": {
+   "gemma": {
+    "n": 380,
+    "pass": 289,
+    "flag": 72,
+    "fail": 11,
+    "declined": 8,
+    "shown": 361,
+    "shown_pct": 95.0,
+    "words_median": 35.0,
+    "words_mean": 38.809,
+    "fkgl_mean": 12.782,
+    "fkgl_median": 12.438
+   },
+   "sonnet": {
+    "n": 380,
+    "pass": 313,
+    "flag": 51,
+    "fail": 14,
+    "declined": 2,
+    "shown": 364,
+    "shown_pct": 95.8,
+    "words_median": 33.0,
+    "words_mean": 37.992,
+    "fkgl_mean": 12.746,
+    "fkgl_median": 12.696
+   },
+   "paired": {
+    "verdicts_gemma_x_sonnet": {
+     "pass>pass": 264,
+     "flag>flag": 28,
+     "flag>pass": 38,
+     "pass>flag": 18,
+     "fail>pass": 6,
+     "flag>fail": 6,
+     "declined>flag": 2,
+     "pass>fail": 6,
+     "pass>declined": 1,
+     "declined>pass": 5,
+     "fail>fail": 2,
+     "fail>flag": 3,
+     "declined>declined": 1
+    },
+    "fkgl_sonnet_minus_gemma": {
+     "n": 371,
+     "mean": -0.07,
+     "ci95": [
+      -0.491,
+      0.354
+     ]
+    },
+    "words_sonnet_minus_gemma": {
+     "n": 371,
+     "mean": -0.895,
+     "ci95": [
+      -2.52,
+      0.728
+     ]
+    },
+    "shown_sonnet_minus_gemma": {
+     "n": 380,
+     "mean": 0.008,
+     "ci95": [
+      -0.018,
+      0.037
+     ]
+    }
+   },
+   "on_correct_spans_shown_pct": {
+    "gemma": 95.9,
+    "sonnet": 95.6
+   }
+  }
+ },
+ "sample70": {
+  "sonnet_gated": {
+   "n": 70,
+   "pass": 48,
+   "flag": 15,
+   "fail": 7,
+   "shown": 63,
+   "shown_pct": 90.0,
+   "words_median": 39.0,
+   "words_mean": 40.929,
+   "fkgl_mean": 12.957,
+   "fkgl_median": 12.616
+  },
+  "sonnet_read_rewrite": 54,
+  "gemma_gated": {
+   "n": 70,
+   "pass": 47,
+   "flag": 17,
+   "fail": 6,
+   "shown": 64,
+   "shown_pct": 91.4,
+   "words_median": 36.5,
+   "words_mean": 38.914,
+   "fkgl_mean": 12.924,
+   "fkgl_median": 12.614
+  },
+  "gemma_read_rewrite": 47,
+  "fkgl_sonnet_minus_gemma": {
+   "n": 70,
+   "mean": 0.033,
+   "ci95": [
+    -0.854,
+    0.948
+   ]
+  }
+ },
+ "fictional": {
+  "sonnet": {
+   "in_scope_routed_right": 38,
+   "in_scope_n": 40,
+   "oos_rejected": 20,
+   "oos_n": 20,
+   "right_evidence": 30,
+   "answers": {
+    "n": 30,
+    "pass": 27,
+    "flag": 3,
+    "fail": 0,
+    "shown": 30,
+    "shown_pct": 100.0,
+    "words_median": 27.0,
+    "words_mean": 30.667,
+    "fkgl_mean": 12.43,
+    "fkgl_median": 11.444
+   }
+  },
+  "gemma_9_nov": {
+   "in_scope_routed_right": 38,
+   "oos_rejected": 19,
+   "right_evidence": 30,
+   "answers": {
+    "n": 30,
+    "pass": 23,
+    "flag": 4,
+    "fail": 2,
+    "declined": 1,
+    "shown": 27,
+    "shown_pct": 90.0,
+    "words_median": 31,
+    "words_mean": 31.724,
+    "fkgl_mean": 10.892,
+    "fkgl_median": 10.475
+   }
+  }
+ }
+}

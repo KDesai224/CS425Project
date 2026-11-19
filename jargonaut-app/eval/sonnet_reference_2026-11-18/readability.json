@@ -1,0 +1,76 @@
+{
+ "simplegal_test": {
+  "fewshot-e4b": {
+   "n": 40,
+   "words_per_sentence": 15.615,
+   "syllables_per_word": 1.509,
+   "fkgl": 8.311,
+   "words": 76.775
+  },
+  "ft-e4b-r16-lr0.0002-e2-s42-syn": {
+   "n": 40,
+   "words_per_sentence": 15.388,
+   "syllables_per_word": 1.637,
+   "fkgl": 9.726,
+   "words": 97.075
+  },
+  "ft-e4b-r16-lr0.0002-s42-aug": {
+   "n": 40,
+   "words_per_sentence": 15.41,
+   "syllables_per_word": 1.571,
+   "fkgl": 8.953,
+   "words": 90.375
+  },
+  "ft-e4b-r16-lr0.0002-s42": {
+   "n": 40,
+   "words_per_sentence": 16.591,
+   "syllables_per_word": 1.418,
+   "fkgl": 7.619,
+   "words": 61.6
+  },
+  "raw": {
+   "n": 40,
+   "words_per_sentence": 51.245,
+   "syllables_per_word": 1.783,
+   "fkgl": 25.439,
+   "words": 118.35
+  },
+  "sonnet-agent": {
+   "n": 40,
+   "words_per_sentence": 21.797,
+   "syllables_per_word": 1.631,
+   "fkgl": 12.152,
+   "words": 112.275
+  },
+  "zeroshot-e4b": {
+   "n": 40,
+   "words_per_sentence": 15.375,
+   "syllables_per_word": 1.524,
+   "fkgl": 8.387,
+   "words": 92.475
+  }
+ },
+ "cuad_sample70_clauses": {
+  "clause": {
+   "n": 82,
+   "words_per_sentence": 42.095,
+   "syllables_per_word": 1.736,
+   "fkgl": 21.306,
+   "words": 94.659
+  },
+  "gemma_run6": {
+   "n": 82,
+   "words_per_sentence": 13.305,
+   "syllables_per_word": 1.63,
+   "fkgl": 8.833,
+   "words": 82.049
+  },
+  "sonnet": {
+   "n": 82,
+   "words_per_sentence": 17.835,
+   "syllables_per_word": 1.603,
+   "fkgl": 10.285,
+   "words": 92
+  }
+ }
+}

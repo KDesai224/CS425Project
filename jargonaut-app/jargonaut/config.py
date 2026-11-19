@@ -42,6 +42,21 @@ CUAD_DETAILS = {
 CATEGORIES = list(CUAD_DETAILS)
 CUAD_QUESTIONS = {c: CUAD_TEMPLATE.format(category=c, details=d) for c, d in CUAD_DETAILS.items()}
 
+# What the chat offers as a suggestion for a topic the contract has (the button sends the
+# category itself, so the wording does not go through the router)
+SUGGESTED_QUESTIONS = {
+    "Governing Law": "Which law applies?",
+    "Expiration Date": "When does the contract end?",
+    "Renewal Term": "Does it renew automatically?",
+    "Termination For Convenience": "Can it be ended early without a reason?",
+    "Cap On Liability": "Is there a limit on liability?",
+    "Anti-Assignment": "Can it be transferred to someone else?",
+    "Non-Compete": "Are there limits on competing?",
+    "Exclusivity": "Is the deal exclusive?",
+    "Ip Ownership Assignment": "Who owns the intellectual property?",
+    "Insurance": "What insurance is required?",
+}
+
 # How each category is named to the user
 TOPIC_LABELS = {
     "Governing Law": "Governing law",
@@ -87,6 +102,27 @@ CLAUSE_MAX_WORDS = 300
 GEMMA_MAX_NEW_TOKENS = 512
 GEMMA_LOAD_IN_4BIT = True
 
+# --- Step 6: the answer to the question (answer.py, added 2026-11-09) ---------
+ANSWER_MAX_CLAUSES = 3          # accepted clauses for the topic given to the answer step, best first
+ANSWER_MAX_DEFINITIONS = 3      # the contract's definitions of terms those clauses use
+ANSWER_MAX_NEW_TOKENS = 200     # an answer is one to three sentences
+# What the answer step reads (scripts/compare_answer_inputs.py, eval/answer_inputs_2026-11-09):
+#   rewrite  Run 6's plain-English version of each clause (the default since 2026-11-09)
+#   clause   the contract's clauses (the default before)
+#   both     each clause followed by its plain-English version
+# The plain-English versions are used only when every one gets a verdict in
+# ANSWER_REWRITE_VERDICTS from checks.check_rewrite; otherwise the clauses are read.
+# Either way the answer is checked against the clauses.
+ANSWER_FROM = os.environ.get("ANSWER_FROM", "rewrite")
+ANSWER_REWRITE_VERDICTS = ("pass",)
+# The answer prompt: "default" (answer.ANSWER_SYSTEM) or "plain" (answer.ANSWER_SYSTEM_PLAIN,
+# which asks for shorter sentences and everyday words; written for the same experiment)
+ANSWER_PROMPT = os.environ.get("ANSWER_PROMPT", "default")
+
 # --- Step 7: checks ----------------------------------------------------------
-# Same bar as the "synthetic strict" training filter in Grpproj step 10.
+# Same bar as the "synthetic strict" training filter in Grpproj step 10. Below it a rewrite
+# is shown with a note rather than held back (checks.py).
 NLI_COVERAGE_MIN = float(os.environ.get("NLI_COVERAGE_MIN", 0.7))
+# Below this calibrated probability the answer says it may not be the right clause. The
+# old page called only >= 0.8 "High" because the 0.6-0.8 band is overconfident (FINDINGS.md).
+UNSURE_BELOW = 0.8

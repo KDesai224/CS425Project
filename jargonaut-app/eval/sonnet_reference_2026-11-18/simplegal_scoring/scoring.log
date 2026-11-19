@@ -1,0 +1,77 @@
+﻿docker.exe : /usr/local/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is 
+deprecated. Please switch to `torch.compile` or `torch.export`.
+At line:4 char:1
++ & docker @common --testset simplegal --baseline zeroshot-e4b *> $log
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (/usr/local/lib/...`torch.export`.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  warnings.warn(
+
+Loading weights:   0%|          | 0/394 [00:00<?, ?it/s]
+Loading weights:  58%|█████▊    | 228/394 [00:00<00:00, 2279.20it/s]
+Loading weights: 100%|██████████| 394/394 [00:00<00:00, 2363.59it/s]
+scored fewshot-e4b
+scored ft-e4b-r16-lr0.0002-e2-s42-syn
+scored ft-e4b-r16-lr0.0002-s42-aug
+scored ft-e4b-r16-lr0.0002-s42
+scored raw
+scored sonnet-agent
+scored zeroshot-e4b
+
+| system | sari | fkgl | compression | number_recall | number_precision | negation_kept | nli_supported | nli_contradicted | nli_coverage |
+|---|---|---|---|---|---|---|---|---|---|
+| fewshot-e4b | 49.74 [47.19, 52.54] | 8.31 [7.68, 8.94] | 0.66 [0.63, 0.70] | 0.77 [0.59, 0.92] | 0.93 [0.85, 1.00] | 0.87 [0.73, 0.97] | 0.95 [0.91, 0.98] | 0.01 [0.00, 0.02] | 0.72 [0.66, 0.78] |
+| ft-e4b-r16-lr0.0002-e2-s42-syn | 41.53 [40.20, 43.01] | 9.73 [9.08, 10.38] | 0.82 [0.79, 0.85] | 0.81 [0.65, 0.94] | 0.97 [0.92, 1.00] | 1.00 [1.00, 1.00] | 0.96 [0.94, 0.98] | 0.02 [0.00, 0.04] | 0.84 [0.78, 0.89] |
+| ft-e4b-r16-lr0.0002-s42-aug | 46.46 [43.83, 49.21] | 8.95 [8.29, 9.59] | 0.76 [0.71, 0.81] | 0.77 [0.59, 0.91] | 0.97 [0.92, 1.00] | 1.00 [1.00, 1.00] | 0.91 [0.85, 0.96] | 0.03 [0.01, 0.05] | 0.74 [0.66, 0.82] |
+| ft-e4b-r16-lr0.0002-s42 | 60.05 [57.56, 62.66] | 7.62 [6.97, 8.34] | 0.54 [0.50, 0.60] | 0.66 [0.48, 0.83] | 0.88 [0.74, 1.00] | 0.90 [0.77, 1.00] | 0.87 [0.81, 0.92] | 0.02 [0.00, 0.06] | 0.40 [0.31, 0.48] |
+| raw | 37.27 [36.67, 37.97] | 25.44 [22.20, 29.25] | 1.00 [1.00, 1.00] | 1.00 [1.00, 1.00] | 1.00 [1.00, 1.00] | 1.00 [1.00, 1.00] | 0.95 [0.93, 0.97] | 0.01 [0.00, 0.02] | 0.95 [0.93, 0.97] |
+| sonnet-agent | 41.18 [39.85, 42.67] | 12.15 [11.36, 13.01] | 0.95 [0.92, 0.98] | 0.89 [0.75, 1.00] | 0.90 [0.79, 1.00] | 0.97 [0.90, 1.00] | 0.98 [0.96, 0.99] | 0.01 [0.00, 0.03] | 0.99 [0.98, 1.00] |
+| zeroshot-e4b | 47.76 [45.63, 50.10] | 8.39 [7.73, 9.08] | 0.79 [0.76, 0.83] | 0.77 [0.59, 0.91] | 0.94 [0.86, 1.00] | 0.90 [0.80, 1.00] | 0.90 [0.85, 0.94] | 0.04 [0.01, 0.08] | 0.77 [0.69, 0.84] |
+
+Difference from `zeroshot-e4b` (paired bootstrap, * = 95% interval excludes zero)
+
+| system | sari | fkgl | compression | number_recall | number_precision | negation_kept | nli_supported | nli_contradicted | nli_coverage |
+|---|---|---|---|---|---|---|---|---|---|
+| fewshot-e4b | +1.98* | -0.08 | -0.13* | +0.00 | -0.01 | -0.03 | +0.05* | -0.03* | -0.05 |
+| ft-e4b-r16-lr0.0002-e2-s42-syn | -6.23* | +1.34* | +0.03 | +0.05 | +0.03 | +0.10 | +0.06* | -0.02 | +0.07 |
+| ft-e4b-r16-lr0.0002-s42-aug | -1.30 | +0.57 | -0.03 | +0.00 | +0.03 | +0.10 | +0.02 | -0.01 | -0.03 |
+| ft-e4b-r16-lr0.0002-s42 | +12.29* | -0.77* | -0.25* | -0.11 | +0.00 | +0.00 | -0.03 | -0.02 | -0.37* |
+| raw | -10.49* | +17.05* | +0.21* | +0.23* | +0.06 | +0.10 | +0.05* | -0.04* | +0.18* |
+| sonnet-agent | -6.58* | +3.76* | +0.16* | +0.12* | +0.00 | +0.07 | +0.08* | -0.03 | +0.22* |
+
+Saved to /workspace/outputs/metrics/simplegal
+docker.exe : /usr/local/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is 
+deprecated. Please switch to `torch.compile` or `torch.export`.
+At line:6 char:1
++ & docker @common --testset simplegal_val --baseline zeroshot-e4b *>>  ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (/usr/local/lib/...`torch.export`.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  warnings.warn(
+
+Loading weights:   0%|          | 0/394 [00:00<?, ?it/s]
+Loading weights:  37%|███▋      | 146/394 [00:00<00:00, 1451.75it/s]
+Loading weights: 100%|██████████| 394/394 [00:00<00:00, 2112.47it/s]
+scored ft-e4b-r16-lr0.0002-e2-s42-syn
+scored raw
+scored sonnet-agent
+scored zeroshot-e4b
+
+| system | sari | fkgl | compression | number_recall | number_precision | negation_kept | nli_supported | nli_contradicted | nli_coverage |
+|---|---|---|---|---|---|---|---|---|---|
+| ft-e4b-r16-lr0.0002-e2-s42-syn | 41.49 [40.08, 43.29] | 8.74 [8.04, 9.48] | 0.85 [0.81, 0.90] | 0.75 [0.51, 0.96] | 1.00 [1.00, 1.00] | 1.00 [1.00, 1.00] | 0.95 [0.89, 0.99] | 0.01 [0.00, 0.03] | 0.79 [0.71, 0.87] |
+| raw | 37.19 [36.57, 37.84] | 28.75 [21.84, 36.99] | 1.00 [1.00, 1.00] | 1.00 [1.00, 1.00] | 1.00 [1.00, 1.00] | 1.00 [1.00, 1.00] | 0.95 [0.91, 0.98] | 0.00 [0.00, 0.00] | 0.95 [0.91, 0.98] |
+| sonnet-agent | 40.77 [39.50, 42.15] | 11.84 [10.56, 13.44] | 0.93 [0.89, 0.97] | 0.77 [0.55, 1.00] | 0.83 [0.60, 1.00] | 1.00 [1.00, 1.00] | 0.96 [0.93, 0.99] | 0.00 [0.00, 0.00] | 0.97 [0.95, 0.99] |
+| zeroshot-e4b | 46.95 [44.38, 49.78] | 7.96 [7.12, 8.89] | 0.75 [0.69, 0.81] | 0.74 [0.50, 0.95] | 0.88 [0.75, 1.00] | 0.80 [0.60, 1.00] | 0.92 [0.88, 0.95] | 0.03 [0.00, 0.06] | 0.73 [0.63, 0.84] |
+
+Difference from `zeroshot-e4b` (paired bootstrap, * = 95% interval excludes zero)
+
+| system | sari | fkgl | compression | number_recall | number_precision | negation_kept | nli_supported | nli_contradicted | nli_coverage |
+|---|---|---|---|---|---|---|---|---|---|
+| ft-e4b-r16-lr0.0002-e2-s42-syn | -5.45* | +0.79* | +0.10* | +0.02 | +0.12 | +0.20 | +0.03 | -0.02 | +0.06* |
+| raw | -9.75* | +20.79* | +0.25* | +0.26* | +0.12 | +0.20 | +0.03 | -0.03* | +0.21* |
+| sonnet-agent | -6.18* | +3.88* | +0.18* | +0.04 | +0.05 | +0.20 | +0.05* | -0.03* | +0.24* |
+
+Saved to /workspace/outputs/metrics/simplegal_val

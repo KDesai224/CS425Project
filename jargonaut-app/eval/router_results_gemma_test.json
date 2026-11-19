@@ -3,7 +3,7 @@
   "split": "test",
   "clarify_at": 0.25,
   "n": 110,
-  "accuracy": 0.973,
+  "accuracy": 0.964,
   "in_scope": {
     "n": 80,
     "correct": 0.988,
@@ -13,18 +13,18 @@
   },
   "out_of_scope": {
     "n": 30,
-    "rejected": 0.933,
-    "near_miss_rejected": 0.9,
+    "rejected": 0.9,
+    "near_miss_rejected": 0.85,
     "unrelated_rejected": 1.0
   },
   "by_method": {
     "gemma": {
-      "n": 81,
-      "correct": 0.975
+      "n": 82,
+      "correct": 0.963
     },
     "out_of_scope": {
-      "n": 29,
-      "correct": 0.966
+      "n": 28,
+      "correct": 0.964
     }
   }
 }

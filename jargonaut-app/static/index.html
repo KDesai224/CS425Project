@@ -2,311 +2,248 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jargonaut</title>
 <style>
   :root {
-    --bg: #f6f5f1; --panel: #ffffff; --ink: #1d1f24; --muted: #5d6270; --line: #e2e0d8;
-    --accent: #2f5d8a; --accent-ink: #ffffff; --accent-soft: #e6eef6;
-    --ok: #2e7d4f; --ok-soft: #e5f3ea; --warn: #9a5b00; --warn-soft: #fdf1dc; --bad: #b3261e; --bad-soft: #fbe6e4;
-    --mark: #fff0a8; --quote: #faf9f6; --shadow: 0 1px 2px rgba(0,0,0,.06), 0 4px 16px rgba(0,0,0,.04);
+    --bg: #f6f5f1; --panel: #ffffff; --ink: #1d1f24; --muted: #646a77; --line: #e2e0d8;
+    --accent: #2f5d8a; --accent-ink: #ffffff; --bubble: #ffffff; --quote: #faf9f6;
+    --warn: #8a5300; --warn-soft: #fdf1dc; --mark: #fff0a8; --bad: #b3261e;
   }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #15171b; --panel: #1e2126; --ink: #e8e8ea; --muted: #a2a7b3; --line: #30343c;
-      --accent: #7fb0e0; --accent-ink: #0f1720; --accent-soft: #233243;
-      --ok: #6cc391; --ok-soft: #1d2f25; --warn: #f0b45a; --warn-soft: #33281a; --bad: #f28b82; --bad-soft: #3a2220;
-      --mark: #5b4b12; --quote: #191b20; --shadow: none;
+    :root {
+      --bg: #15171b; --panel: #1b1e23; --ink: #e8e8ea; --muted: #a2a7b3; --line: #30343c;
+      --accent: #7fb0e0; --accent-ink: #0f1720; --bubble: #22262c; --quote: #191b20;
+      --warn: #f0b45a; --warn-soft: #33281a; --mark: #5b4b12; --bad: #f28b82;
     }
   }
   * { box-sizing: border-box; }
+  html, body { height: 100%; }
   body { margin: 0; background: var(--bg); color: var(--ink);
-         font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  header { display: flex; align-items: center; gap: 12px; padding: 14px 24px; border-bottom: 1px solid var(--line);
-           background: var(--panel); }
-  header h1 { margin: 0; font-size: 19px; letter-spacing: .2px; }
-  header .tag { color: var(--muted); font-size: 14px; }
-  .pill { margin-left: auto; font-size: 13px; padding: 3px 10px; border-radius: 99px; background: var(--warn-soft); color: var(--warn); }
-  .pill.ready { background: var(--ok-soft); color: var(--ok); }
-  .pill.failed { background: var(--bad-soft); color: var(--bad); }
-  main { display: grid; grid-template-columns: 330px 1fr; gap: 20px; padding: 20px 24px; max-width: 1280px; margin: 0 auto;
-         height: calc(100vh - 58px); }
-  aside { overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; box-shadow: var(--shadow); }
-  .card h2 { margin: 0 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); }
-  .drop { border: 1.5px dashed var(--line); border-radius: 10px; padding: 18px; text-align: center; cursor: pointer; color: var(--muted); }
-  .drop.over, .drop:hover { border-color: var(--accent); color: var(--ink); }
-  .drop strong { color: var(--accent); }
-  .meta { font-size: 14px; } .meta div { display: flex; justify-content: space-between; gap: 8px; }
-  .meta .name { font-weight: 600; word-break: break-all; margin-bottom: 4px; display: block; }
-  .warn-line { color: var(--warn); font-size: 13px; margin-top: 6px; }
-  .topics { display: flex; flex-wrap: wrap; gap: 6px; }
-  button.chip { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 99px; padding: 4px 11px;
-                font: inherit; font-size: 13px; cursor: pointer; }
-  button.chip:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
-  button:disabled { opacity: .5; cursor: not-allowed; }
-  details.outline summary { cursor: pointer; font-size: 14px; }
-  .outline ol { margin: 8px 0 0; padding-left: 0; list-style: none; font-size: 13px; max-height: 260px; overflow-y: auto; }
-  .outline li { padding: 2px 0; color: var(--muted); }
-  .note { font-size: 12.5px; color: var(--muted); }
-  section.chat { display: flex; flex-direction: column; min-height: 0; background: var(--panel); border: 1px solid var(--line);
-                 border-radius: 10px; box-shadow: var(--shadow); }
-  #log { flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
-  .empty { margin: auto; text-align: center; color: var(--muted); max-width: 420px; }
-  .me { align-self: flex-end; background: var(--accent); color: var(--accent-ink); padding: 8px 13px; border-radius: 14px 14px 4px 14px;
-        max-width: 75%; white-space: pre-wrap; }
-  .bot { align-self: stretch; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; max-width: 920px; }
-  .bot.thinking { color: var(--muted); font-style: italic; }
-  .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .badge { font-size: 12.5px; font-weight: 600; padding: 2px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); }
-  .conf { margin-left: auto; font-size: 12.5px; color: var(--muted); }
-  .conf b { color: var(--ink); }
-  .label { font-size: 12px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); margin: 12px 0 4px; }
-  .rewrite { white-space: pre-wrap; font-size: 15.5px; }
-  blockquote { margin: 0; padding: 10px 14px; background: var(--quote); border-left: 3px solid var(--line); border-radius: 4px;
-               white-space: pre-wrap; font-family: Georgia, "Times New Roman", serif; font-size: 14.5px; }
-  mark { background: var(--mark); color: inherit; padding: 0 1px; border-radius: 2px; }
-  .cite { font-size: 13px; color: var(--muted); margin-top: 6px; }
-  .checks { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
-  .check { font-size: 12.5px; padding: 2px 9px; border-radius: 99px; }
-  .check.ok { background: var(--ok-soft); color: var(--ok); } .check.bad { background: var(--bad-soft); color: var(--bad); }
-  .alert { background: var(--warn-soft); color: var(--warn); border-radius: 8px; padding: 9px 12px; margin-top: 10px; font-size: 14px; }
-  .none { font-size: 16px; font-weight: 600; margin-top: 8px; }
-  details.more { margin-top: 10px; font-size: 13px; color: var(--muted); }
-  details.more summary { cursor: pointer; }
-  details.more table { border-collapse: collapse; margin-top: 6px; width: 100%; }
-  details.more td, details.more th { border-bottom: 1px solid var(--line); padding: 3px 6px; text-align: left; font-weight: normal; }
-  .failed-rewrite { white-space: pre-wrap; color: var(--ink); border-left: 3px solid var(--bad); padding-left: 10px; margin-top: 6px; }
-  .error { color: var(--bad); }
-  form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--line); }
-  input[type=text] { flex: 1; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px;
-                     background: var(--bg); color: var(--ink); }
-  input[type=text]:focus, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-  button.send { font: inherit; padding: 0 18px; border: 0; border-radius: 8px; background: var(--accent); color: var(--accent-ink); cursor: pointer; }
-  @media (max-width: 860px) {
-    main { grid-template-columns: 1fr; height: auto; padding: 16px; }
-    section.chat { height: 80vh; }
-    header { padding: 12px 16px; } header .tag { display: none; }
-  }
+         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .app { display: flex; flex-direction: column; height: 100vh; height: 100dvh; max-width: 780px; margin: 0 auto; }
+  header { display: flex; align-items: baseline; gap: 10px; padding: 14px 16px 10px; }
+  header h1 { margin: 0; font-size: 20px; }
+  #status { margin-left: auto; font-size: 13px; color: var(--muted); }
+  #status.failed { color: var(--bad); }
+  #log { flex: 1; overflow-y: auto; padding: 8px 16px 16px; display: flex; flex-direction: column; gap: 12px; }
+  .msg { max-width: 88%; padding: 10px 14px; border-radius: 16px; overflow-wrap: anywhere; }
+  .me { align-self: flex-end; background: var(--accent); color: var(--accent-ink); border-bottom-right-radius: 4px; white-space: pre-wrap; }
+  .bot { align-self: flex-start; background: var(--bubble); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+  .bot p { margin: 0 0 6px; } .bot p:last-child { margin-bottom: 0; }
+  .note { margin-top: 8px; padding: 7px 10px; border-radius: 8px; background: var(--warn-soft); color: var(--warn); font-size: 14px; }
+  details.src { margin-top: 8px; font-size: 14px; }
+  details summary { cursor: pointer; color: var(--muted); }
+  blockquote { margin: 8px 0 0; padding: 8px 12px; background: var(--quote); border-left: 3px solid var(--line);
+               border-radius: 4px; white-space: pre-wrap; font-family: Georgia, "Times New Roman", serif; font-size: 15px; }
+  mark { background: var(--mark); color: inherit; border-radius: 2px; }
+  details.plain { margin: 8px 0 0 12px; }
+  .plain-body { margin-top: 6px; font-size: 15px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .chips button { font: inherit; font-size: 14px; padding: 5px 12px; border-radius: 99px; cursor: pointer;
+                  border: 1px solid var(--accent); background: transparent; color: var(--accent); }
+  .chips button:disabled { opacity: .45; cursor: default; }
+  .typing span { display: inline-block; width: 7px; height: 7px; margin-right: 4px; border-radius: 50%;
+                 background: var(--muted); animation: blink 1.2s infinite both; }
+  .typing span:nth-child(2) { animation-delay: .2s; } .typing span:nth-child(3) { animation-delay: .4s; }
+  @keyframes blink { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+  form { display: flex; gap: 8px; align-items: center; padding: 10px 12px; border-top: 1px solid var(--line);
+         background: var(--panel); padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+  .icon { flex: none; width: 42px; height: 42px; border-radius: 50%; border: 0; display: grid; place-items: center; cursor: pointer; }
+  .icon svg { width: 21px; height: 21px; }
+  #attach { background: transparent; color: var(--muted); }
+  #attach:hover { color: var(--accent); }
+  #send { background: var(--accent); color: var(--accent-ink); }
+  #send:disabled { opacity: .45; cursor: default; }
+  #q { flex: 1; min-width: 0; font: inherit; padding: 10px 14px; border: 1px solid var(--line); border-radius: 21px;
+       background: var(--bg); color: var(--ink); }
+  #q:focus, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .fine { text-align: center; font-size: 12px; color: var(--muted); padding: 4px 12px 8px; background: var(--panel); }
+  .app.drag #log { outline: 2px dashed var(--accent); outline-offset: -8px; }
 </style>
 </head>
 <body>
-<header>
-  <h1>Jargonaut</h1>
-  <span class="tag">Plain-English answers, grounded in your contract</span>
-  <span id="status" class="pill">Loading models…</span>
-</header>
-<main>
-  <aside>
-    <div class="card">
-      <h2>Contract</h2>
-      <label class="drop" id="drop">
-        <input type="file" id="file" accept=".pdf,.docx,.txt" hidden>
-        <div><strong>Upload a contract</strong> or drop it here</div>
-        <div class="note">PDF with selectable text, DOCX or TXT</div>
-      </label>
-      <div id="meta" class="meta" hidden></div>
-    </div>
-    <div class="card">
-      <h2>Topics I can explain</h2>
-      <div id="topics" class="topics"></div>
-    </div>
-    <div class="card" id="outline-card" hidden>
-      <details class="outline"><summary id="outline-summary">Sections found</summary><ol id="outline"></ol></details>
-    </div>
-    <p class="note">Jargonaut explains what a contract says. It is not legal advice.
-      Answers come from one clause at a time; always read the original clause it shows you.</p>
-  </aside>
-  <section class="chat">
-    <div id="log"><div class="empty" id="empty">Upload a contract, then ask a question such as
-      “Can I cancel this early?” or “Which law applies?”, or pick a topic on the left.</div></div>
-    <form id="ask">
-      <input type="text" id="q" placeholder="Ask about the contract…" autocomplete="off" disabled>
-      <button class="send" id="send" disabled>Ask</button>
-    </form>
-  </section>
-</main>
+<div class="app" id="app">
+  <header><h1>Jargonaut</h1><span id="status">Starting…</span></header>
+  <div id="log" aria-live="polite"></div>
+  <form id="composer">
+    <input type="file" id="file" accept=".pdf,.docx,.txt" hidden>
+    <button type="button" class="icon" id="attach" aria-label="Attach a contract" title="Attach a contract (PDF, Word or text)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.4 11.1l-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.7 3.7 0 0 1 5.2 5.2l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6l7.8-7.8"/></svg>
+    </button>
+    <input type="text" id="q" placeholder="Attach a contract to start" autocomplete="off" disabled>
+    <button class="icon" id="send" aria-label="Send" disabled>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+  </form>
+  <div class="fine">Jargonaut explains what a contract says. It is not legal advice.</div>
+</div>
 <script>
+// The chat for the API in app.py. A reply is drawn from its "kind":
+//   answer       only the answer (and a note if it needs care); the clauses it comes from are folded under it
+//   unchecked    a warning, then the clauses (open)
+//   no_evidence, out_of_scope, help: the message and up to 3 suggestion buttons
+//   clarify      the question back and the two topics as buttons
+// Under each quoted clause, "In plain English" asks /simplify for Run 6's rewrite the
+// first time it is opened.
 const $ = (id) => document.getElementById(id);
-const state = { docId: null, ready: false, busy: false, topics: [] };
+const state = { docId: null, ready: false, busy: false };
+const CAUTION = {
+  answer_unverified: "Part of this answer isn't clearly backed by the contract text. Check it below.",
+  answer_may_omit: "The contract text has an exception this answer may leave out. Check it below.",
+  unsure_clause: "I'm not completely sure this is the right clause.",
+  may_be_incomplete: "This plain-English version may leave out a detail. Check it against the contract text.",
+};
 
-function esc(s) {
-  return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-}
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+function scrollDown() { const log = $("log"); log.scrollTop = log.scrollHeight; }
+function say(html, cls = "bot") { const m = el("div", `msg ${cls}`, html); $("log").appendChild(m); scrollDown(); return m; }
+function sayMe(text) { const m = el("div", "msg me"); m.textContent = text; $("log").appendChild(m); scrollDown(); }
+const notes = (codes) => (codes || []).map((c) => CAUTION[c]).filter(Boolean);
+const typing = '<span class="typing"><span></span><span></span><span></span></span>';
 
-function refreshControls() {
-  const on = state.docId && state.ready && !state.busy;
+function refresh() {
+  const on = state.ready && state.docId && !state.busy;
   $("q").disabled = !on; $("send").disabled = !on;
-  document.querySelectorAll("button.chip").forEach((b) => (b.disabled = !on));
+  $("q").placeholder = !state.docId ? "Attach a contract to start" : state.ready ? "Ask about the contract…" : "Getting ready…";
+  document.querySelectorAll(".chips button").forEach((b) => (b.disabled = !on));
 }
 
 async function pollHealth() {
   try {
     const h = await (await fetch("/api/health")).json();
-    const pill = $("status");
-    if (h.ready) {
-      state.ready = true; pill.className = "pill ready";
-      pill.textContent = h.gemma ? "Ready" : "Ready (no Gemma: clauses only)";
-    } else if (h.error) {
-      pill.className = "pill failed"; pill.textContent = "Model loading failed"; pill.title = h.error;
-    } else {
-      pill.textContent = h.status && h.status !== "starting" ? h.status : "Loading models…";
-      setTimeout(pollHealth, 2000);
-    }
+    if (h.ready) { state.ready = true; $("status").textContent = "Ready"; $("status").className = ""; }
+    else if (h.error) { $("status").textContent = "Couldn't start"; $("status").className = "failed"; $("status").title = h.error; }
+    else { $("status").textContent = "Starting… (about 2 minutes)"; setTimeout(pollHealth, 2000); }
   } catch { setTimeout(pollHealth, 3000); }
-  refreshControls();
+  refresh();
 }
 
-async function loadTopics() {
-  state.topics = await (await fetch("/api/topics")).json();
-  const box = $("topics");
-  for (const t of state.topics) {
-    const b = el("button", "chip", esc(t.topic)); b.type = "button"; b.disabled = true;
-    b.onclick = () => askCategory(t.category, t.topic);
-    box.appendChild(b);
-  }
-}
-
-async function upload(file) {
-  const meta = $("meta");
-  meta.hidden = false; meta.innerHTML = `<span class="name">${esc(file.name)}</span>Reading…`;
-  const form = new FormData(); form.append("file", file);
-  const r = await fetch("/api/documents", { method: "POST", body: form });
-  const d = await r.json();
-  if (!r.ok) { meta.innerHTML = `<span class="name">${esc(file.name)}</span><span class="error">${esc(d.detail)}</span>`; return; }
-  state.docId = d.doc_id;
-  meta.innerHTML = `<span class="name">${esc(d.name)}</span>
-    <div><span>Pages</span><span>${d.pages ?? "not available"}</span></div>
-    <div><span>Words</span><span>${d.words.toLocaleString()}</span></div>
-    <div><span>Passages indexed</span><span>${d.chunks}</span></div>
-    <div><span>Section headings found</span><span>${d.headings}</span></div>
-    ${d.warnings.map((w) => `<div class="warn-line">${esc(w)}</div>`).join("")}`;
-  const ol = $("outline"); ol.innerHTML = "";
-  for (const h of d.outline) {
-    const li = el("li", null, esc(h.text) + (h.page ? ` <span class="note">p. ${h.page}</span>` : ""));
-    li.style.paddingLeft = `${(Math.min(h.level, 4) - 1) * 12}px`; ol.appendChild(li);
-  }
-  $("outline-card").hidden = !d.outline.length;
-  $("outline-summary").textContent = `Sections found (${d.headings})`;
-  $("log").innerHTML = "";
-  addBot(el("div", "note", `Loaded <b>${esc(d.name)}</b>. Ask a question, or pick a topic.`));
-  refreshControls(); $("q").focus();
-}
-
-function addMe(text) { $("log").appendChild(el("div", "me", esc(text))); scroll(); }
-function addBot(node) { const b = el("div", "bot"); b.appendChild(node); $("log").appendChild(b); scroll(); return b; }
-function scroll() { const log = $("log"); log.scrollTop = log.scrollHeight; }
-
-function confidenceText(c) {
-  if (!c || c.score == null) return "";
-  if (c.probability != null) {
-    const p = c.probability, level = p >= 0.8 ? "High" : p >= 0.5 ? "Medium" : "Low";
-    return `<b>${level} confidence</b> · ${Math.round(p * 100)}% <span title="DeBERTa score ${c.score} (threshold ${c.threshold})">ⓘ</span>`;
-  }
-  return `Confidence score <b>${c.score.toFixed(2)}</b> (threshold ${c.threshold})`;
-}
-
-function clauseHtml(a) {
-  const c = a.clause || "";
-  if (!a.highlight) return esc(c);
-  const [s, e] = a.highlight;
-  return esc(c.slice(0, s)) + "<mark>" + esc(c.slice(s, e)) + "</mark>" + esc(c.slice(e));
-}
-
-function citeText(a) {
-  const parts = [];
-  if (a.section && a.section.length) parts.push(a.section.slice(-2).join(" › "));
-  if (a.pages && a.pages.length) parts.push(a.pages.length > 1 ? `pages ${a.pages[0]}–${a.pages[a.pages.length - 1]}` : `page ${a.pages[0]}`);
-  return parts.length ? parts.map(esc).join(" · ") : "Section and page not available";
-}
-
-function checkChips(ch) {
-  if (!ch || !ch.numbers) return "";
-  const n = ch.numbers, g = ch.negation, nli = ch.nli;
-  const numText = n.passed ? "Numbers kept"
-    : "Numbers changed" + (n.missing && n.missing.length ? ` (missing ${n.missing.join(", ")})` : "")
-      + (n.added && n.added.length ? ` (added ${n.added.join(", ")})` : "");
-  const negText = g.kept == null ? "No negations to keep" : g.passed ? "Negations kept" : "A negation was dropped";
-  const cov = nli.nli_coverage == null ? "n/a" : nli.nli_coverage.toFixed(2);
-  const nliText = (nli.passed ? "Meaning covered" : "Meaning may be incomplete") + ` (NLI ${cov}, needs ${nli.threshold})`;
-  return `<div class="checks">${[[n.passed, numText], [g.passed, negText], [nli.passed, nliText]]
-    .map(([ok, t]) => `<span class="check ${ok ? "ok" : "bad"}">${ok ? "✓" : "✗"} ${esc(t)}</span>`).join("")}</div>`;
-}
-
-function detailsHtml(a) {
-  const rows = (a.retrieved || []).map((r) =>
-    `<tr><td>${r.rank}</td><td>${esc(r.chunk_id.split("_").pop())}</td><td>${r.bm25.toFixed(2)}</td><td>${r.pages ? r.pages.join("–") : ""}</td></tr>`).join("");
-  const t = a.timings || {};
-  const times = Object.entries(t).map(([k, v]) => `${k} ${v.toFixed(2)} s`).join(" · ");
-  const route = a.route ? `Routing: ${esc(a.route.method)}${a.route.rule_hits && a.route.rule_hits.length ? " (rules: " + esc(a.route.rule_hits.join(", ")) + ")" : ""}` : "";
-  const fk = a.checks && a.checks.fkgl ? `Reading grade: clause ${a.checks.fkgl.source?.toFixed(1)} → rewrite ${a.checks.fkgl.rewrite?.toFixed(1)}` : "";
-  const score = a.confidence && a.confidence.score != null ? `DeBERTa score ${a.confidence.score} (threshold ${a.confidence.threshold})` : "";
-  return `<details class="more"><summary>How this answer was found</summary>
-    <div>${[route, score, fk, times].filter(Boolean).join("<br>")}</div>
-    ${rows ? `<table><tr><th>BM25 rank</th><th>Passage</th><th>Score</th><th>Pages</th></tr>${rows}</table>` : ""}</details>`;
-}
-
-function topicChips(options) {
-  const box = el("div", "topics"); box.style.marginTop = "10px";
-  for (const o of options || []) {
-    const b = el("button", "chip", esc(o.topic)); b.type = "button";
-    b.onclick = () => askCategory(o.category, o.topic); box.appendChild(b);
+function chips(items, onPick) {
+  const box = el("div", "chips");
+  for (const it of items) {
+    const b = el("button"); b.type = "button"; b.textContent = it.label;
+    b.onclick = () => onPick(it); box.appendChild(b);
   }
   return box;
 }
+function suggestionChips(list) {
+  // a suggestion sends its topic and its wording, which the answer step answers
+  return chips((list || []).map((t) => ({ label: t.question || t.topic, category: t.category })),
+               (it) => ask({ category: it.category, question: it.label }, it.label));
+}
+
+function where(e) {
+  const parts = [];
+  if (e.section && e.section.length) parts.push(e.section.slice(-2).join(" › "));
+  if (e.pages && e.pages.length) parts.push(e.pages.length > 1 ? `pages ${e.pages[0]}–${e.pages[e.pages.length - 1]}` : `page ${e.pages[0]}`);
+  return parts.join(" · ");
+}
+function clauseHtml(e) {
+  const c = e.clause || "";
+  if (!e.highlight) return esc(c);
+  const [s, t] = e.highlight;
+  return esc(c.slice(0, s)) + "<mark>" + esc(c.slice(s, t)) + "</mark>" + esc(c.slice(t));
+}
+function sources(a, open) {
+  return (a.evidence || []).map((e) => {
+    const w = where(e);
+    return `<details class="src"${open ? " open" : ""}><summary>From the contract${w ? " · " + esc(w) : ""}</summary>`
+         + `<blockquote>${clauseHtml(e)}</blockquote>`
+         + `<details class="plain" data-doc="${esc(state.docId)}" data-id="${esc(e.id)}"><summary>In plain English</summary><div class="plain-body"></div></details>`
+         + `</details>`;
+  }).join("");
+}
+
+async function loadPlain(d) {
+  if (!d.open || d.dataset.loaded) return;
+  d.dataset.loaded = "1";
+  const body = d.querySelector(".plain-body");
+  body.innerHTML = typing;
+  try {
+    const r = await call(`/api/documents/${d.dataset.doc}/simplify`, { method: "POST", headers: { "Content-Type": "application/json" },
+                                                                       body: JSON.stringify({ evidence: d.dataset.id }) });
+    const n = notes(r.caution);
+    body.innerHTML = r.kind === "answer" ? `<p>${esc(r.rewrite)}</p>${n.length ? `<div class="note">${esc(n.join(" "))}</div>` : ""}`
+                                         : `<p>${esc(r.message)}</p>`;
+  } catch (e) { body.innerHTML = `<p>${esc(e.message)}</p>`; d.dataset.loaded = ""; }
+}
 
 function render(a) {
-  const node = el("div");
-  const head = `<div class="row">${a.topic ? `<span class="badge">${esc(a.topic)}</span>` : ""}<span class="conf">${confidenceText(a.confidence)}</span></div>`;
+  let m;
   if (a.kind === "answer") {
-    node.innerHTML = `${head}<div class="label">In plain English</div><div class="rewrite">${esc(a.rewrite)}</div>
-      <div class="label">From the contract</div><blockquote>${clauseHtml(a)}</blockquote>
-      <div class="cite">${citeText(a)}</div>${checkChips(a.checks)}${detailsHtml(a)}`;
+    // only the answer by default: the clauses stay folded, also when there is a note
+    const n = notes(a.caution);
+    m = say(`<p>${esc(a.message)}</p>${n.length ? `<div class="note">${esc(n.join(" "))}</div>` : ""}${sources(a, false)}`);
   } else if (a.kind === "unchecked") {
-    node.innerHTML = `${head}<div class="alert">⚠ ${esc(a.message)}</div>
-      <div class="label">From the contract</div><blockquote>${clauseHtml(a)}</blockquote>
-      <div class="cite">${citeText(a)}</div>${checkChips(a.checks)}
-      ${a.rewrite ? `<details class="more"><summary>Show the rewrite that failed the checks</summary><div class="failed-rewrite">${esc(a.rewrite)}</div></details>` : ""}
-      ${detailsHtml(a)}`;
-  } else if (a.kind === "no_evidence") {
-    node.innerHTML = `${head}<div class="none">${esc(a.message)}</div>
-      <div class="note">The evidence extractor did not find a passage it is confident answers this.</div>${detailsHtml(a)}`;
+    m = say(`<p>${esc(a.message)}</p>${sources(a, true)}`);
   } else {
-    node.innerHTML = `<div>${esc(a.message)}</div>`;
+    m = say(`<p>${esc(a.message)}</p>`);
     if (a.kind === "clarify") {
-      const box = el("div", "topics"); box.style.marginTop = "10px";
-      a.options.forEach((o, i) => { const b = el("button", "chip", `${i + 1}. ${esc(o.topic)}`); b.type = "button";
-        b.onclick = () => askCategory(o.category, o.topic); box.appendChild(b); });
-      node.appendChild(box);
-    } else if (a.options) node.appendChild(topicChips(a.options));
+      m.appendChild(chips(a.options.map((o, i) => ({ label: `${i + 1}. ${o.topic}`, category: o.category })),
+                          (it) => ask({ category: it.category }, it.label)));
+    } else if (a.suggestions && a.suggestions.length) {
+      m.appendChild(suggestionChips(a.suggestions));
+    }
   }
-  return node;
+  m.querySelectorAll("details.plain").forEach((d) => d.addEventListener("toggle", () => loadPlain(d)));
+  return m;
 }
 
-async function send(body, shown) {
-  if (state.busy) return;
-  state.busy = true; refreshControls(); addMe(shown);
-  const wait = addBot(el("div", null, "Reading the contract…")); wait.classList.add("thinking");
-  try {
-    const r = await fetch(`/api/documents/${state.docId}/ask`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-    const d = await r.json();
-    wait.remove();
-    if (!r.ok) addBot(el("div", "error", esc(d.detail || "Something went wrong.")));
-    else addBot(render(d));
-  } catch (e) { wait.remove(); addBot(el("div", "error", "The server did not answer. Is it still running?")); }
-  state.busy = false; refreshControls(); $("q").focus();
+async function call(url, options) {
+  const r = await fetch(url, options);
+  let d = {};
+  try { d = await r.json(); } catch {}
+  if (!r.ok) throw new Error(d.detail || "Something went wrong. Please try again.");
+  return d;
 }
-function askCategory(category, topic) { send({ category }, topic); }
 
-$("ask").onsubmit = (e) => { e.preventDefault(); const q = $("q").value.trim(); if (!q) return; $("q").value = ""; send({ question: q }, q); };
-$("file").onchange = (e) => e.target.files[0] && upload(e.target.files[0]);
-const drop = $("drop");
-drop.ondragover = (e) => { e.preventDefault(); drop.classList.add("over"); };
-drop.ondragleave = () => drop.classList.remove("over");
-drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove("over"); if (e.dataTransfer.files[0]) upload(e.dataTransfer.files[0]); };
+async function withTyping(work) {
+  state.busy = true; refresh();
+  const t = say(typing);
+  try { await work(); }
+  catch (e) { say(`<p>${esc(e.message === "Failed to fetch" ? "I can't reach the server. Is it still running?" : e.message)}</p>`); }
+  finally { t.remove(); state.busy = false; refresh(); scrollDown(); if (state.docId) $("q").focus(); }
+}
 
-loadTopics().then(refreshControls); pollHealth();
+function ask(body, shown) {
+  if (state.busy || !state.docId || !state.ready) return;
+  sayMe(shown);
+  return withTyping(async () => {
+    render(await call(`/api/documents/${state.docId}/ask`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }));
+  });
+}
+
+function upload(file) {
+  if (!file || state.busy) return;
+  sayMe(`📄 ${file.name}`);
+  return withTyping(async () => {
+    const form = new FormData(); form.append("file", file);
+    const d = await call("/api/documents", { method: "POST", body: form });
+    state.docId = d.doc_id;
+    const pages = d.pages ? ` (${d.pages} page${d.pages === 1 ? "" : "s"})` : "";
+    let html = `<p>I've read <b>${esc(d.name)}</b>${pages}.</p>`;
+    const found = d.topics_found;
+    if (found === null || found === undefined) html += "<p>Ask me anything about it.</p>";
+    else if (!found.length) html += "<p>I didn't find any of the topics I can explain in it (such as governing law, ending the contract, liability limits or insurance), so I may not be able to answer much.</p>";
+    else html += `<p>It has clauses about ${esc(found.map((t) => t.topic.toLowerCase() + (t.pages && t.pages.length ? ` (p. ${t.pages[0]})` : "")).join(", "))}. Ask me anything about it, or try:</p>`;
+    const m = say(html);
+    if (found && found.length) m.appendChild(suggestionChips(found.slice(0, 3)));
+  });
+}
+
+$("composer").onsubmit = (e) => { e.preventDefault(); const q = $("q").value.trim(); if (!q) return; $("q").value = ""; ask({ question: q }, q); };
+$("attach").onclick = () => $("file").click();
+$("file").onchange = (e) => { upload(e.target.files[0]); e.target.value = ""; };
+const app = $("app");
+app.addEventListener("dragover", (e) => { e.preventDefault(); app.classList.add("drag"); });
+app.addEventListener("dragleave", (e) => { if (e.target === app || !app.contains(e.relatedTarget)) app.classList.remove("drag"); });
+app.addEventListener("drop", (e) => { e.preventDefault(); app.classList.remove("drag"); upload(e.dataTransfer.files[0]); });
+
+say("<p>Hi, I'm Jargonaut. Attach a contract (PDF, Word or text file) with the paperclip and I'll answer your questions about it in plain English.</p>"
+  + "<p>Then ask in your own words, for example “Which law applies?” or “Can I end it early?”.</p>");
+pollHealth();
 </script>
 </body>
 </html>

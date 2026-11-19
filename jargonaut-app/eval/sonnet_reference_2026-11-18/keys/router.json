@@ -1,0 +1,1122 @@
+{
+"r001": [
+"benchmark",
+"q053"
+],
+"r002": [
+"benchmark",
+"q013"
+],
+"r003": [
+"benchmark",
+"q204"
+],
+"r004": [
+"benchmark",
+"q009"
+],
+"r005": [
+"benchmark",
+"q033"
+],
+"r006": [
+"benchmark",
+"q059"
+],
+"r007": [
+"benchmark",
+"q119"
+],
+"r008": [
+"benchmark",
+"q026"
+],
+"r009": [
+"benchmark",
+"q048"
+],
+"r010": [
+"benchmark",
+"q213"
+],
+"r011": [
+"benchmark",
+"q064"
+],
+"r012": [
+"fictional",
+41
+],
+"r013": [
+"benchmark",
+"q211"
+],
+"r014": [
+"benchmark",
+"q084"
+],
+"r015": [
+"fictional",
+29
+],
+"r016": [
+"benchmark",
+"q031"
+],
+"r017": [
+"benchmark",
+"q124"
+],
+"r018": [
+"benchmark",
+"q020"
+],
+"r019": [
+"benchmark",
+"q034"
+],
+"r020": [
+"benchmark",
+"q067"
+],
+"r021": [
+"benchmark",
+"q177"
+],
+"r022": [
+"benchmark",
+"q181"
+],
+"r023": [
+"benchmark",
+"q163"
+],
+"r024": [
+"benchmark",
+"q052"
+],
+"r025": [
+"benchmark",
+"q094"
+],
+"r026": [
+"benchmark",
+"q198"
+],
+"r027": [
+"fictional",
+36
+],
+"r028": [
+"fictional",
+37
+],
+"r029": [
+"benchmark",
+"q151"
+],
+"r030": [
+"benchmark",
+"q018"
+],
+"r031": [
+"benchmark",
+"q143"
+],
+"r032": [
+"benchmark",
+"q186"
+],
+"r033": [
+"benchmark",
+"q191"
+],
+"r034": [
+"benchmark",
+"q155"
+],
+"r035": [
+"benchmark",
+"q019"
+],
+"r036": [
+"benchmark",
+"q082"
+],
+"r037": [
+"fictional",
+34
+],
+"r038": [
+"benchmark",
+"q132"
+],
+"r039": [
+"benchmark",
+"q055"
+],
+"r040": [
+"benchmark",
+"q113"
+],
+"r041": [
+"fictional",
+38
+],
+"r042": [
+"benchmark",
+"q012"
+],
+"r043": [
+"fictional",
+52
+],
+"r044": [
+"benchmark",
+"q095"
+],
+"r045": [
+"benchmark",
+"q187"
+],
+"r046": [
+"benchmark",
+"q167"
+],
+"r047": [
+"benchmark",
+"q006"
+],
+"r048": [
+"fictional",
+43
+],
+"r049": [
+"benchmark",
+"q168"
+],
+"r050": [
+"benchmark",
+"q080"
+],
+"r051": [
+"benchmark",
+"q035"
+],
+"r052": [
+"benchmark",
+"q058"
+],
+"r053": [
+"fictional",
+47
+],
+"r054": [
+"benchmark",
+"q135"
+],
+"r055": [
+"fictional",
+20
+],
+"r056": [
+"benchmark",
+"q148"
+],
+"r057": [
+"benchmark",
+"q173"
+],
+"r058": [
+"benchmark",
+"q045"
+],
+"r059": [
+"benchmark",
+"q133"
+],
+"r060": [
+"benchmark",
+"q158"
+],
+"r061": [
+"benchmark",
+"q125"
+],
+"r062": [
+"benchmark",
+"q170"
+],
+"r063": [
+"fictional",
+16
+],
+"r064": [
+"benchmark",
+"q117"
+],
+"r065": [
+"fictional",
+55
+],
+"r066": [
+"benchmark",
+"q081"
+],
+"r067": [
+"benchmark",
+"q138"
+],
+"r068": [
+"benchmark",
+"q126"
+],
+"r069": [
+"benchmark",
+"q091"
+],
+"r070": [
+"benchmark",
+"q175"
+],
+"r071": [
+"benchmark",
+"q115"
+],
+"r072": [
+"fictional",
+31
+],
+"r073": [
+"benchmark",
+"q022"
+],
+"r074": [
+"benchmark",
+"q157"
+],
+"r075": [
+"fictional",
+1
+],
+"r076": [
+"benchmark",
+"q166"
+],
+"r077": [
+"benchmark",
+"q079"
+],
+"r078": [
+"benchmark",
+"q075"
+],
+"r079": [
+"benchmark",
+"q041"
+],
+"r080": [
+"benchmark",
+"q098"
+],
+"r081": [
+"benchmark",
+"q209"
+],
+"r082": [
+"benchmark",
+"q128"
+],
+"r083": [
+"benchmark",
+"q023"
+],
+"r084": [
+"benchmark",
+"q202"
+],
+"r085": [
+"benchmark",
+"q109"
+],
+"r086": [
+"benchmark",
+"q219"
+],
+"r087": [
+"benchmark",
+"q065"
+],
+"r088": [
+"benchmark",
+"q037"
+],
+"r089": [
+"benchmark",
+"q195"
+],
+"r090": [
+"benchmark",
+"q063"
+],
+"r091": [
+"benchmark",
+"q083"
+],
+"r092": [
+"fictional",
+6
+],
+"r093": [
+"benchmark",
+"q032"
+],
+"r094": [
+"benchmark",
+"q130"
+],
+"r095": [
+"benchmark",
+"q114"
+],
+"r096": [
+"benchmark",
+"q054"
+],
+"r097": [
+"benchmark",
+"q129"
+],
+"r098": [
+"benchmark",
+"q077"
+],
+"r099": [
+"benchmark",
+"q216"
+],
+"r100": [
+"benchmark",
+"q096"
+],
+"r101": [
+"benchmark",
+"q016"
+],
+"r102": [
+"fictional",
+23
+],
+"r103": [
+"benchmark",
+"q179"
+],
+"r104": [
+"benchmark",
+"q111"
+],
+"r105": [
+"fictional",
+11
+],
+"r106": [
+"fictional",
+7
+],
+"r107": [
+"fictional",
+32
+],
+"r108": [
+"benchmark",
+"q057"
+],
+"r109": [
+"benchmark",
+"q021"
+],
+"r110": [
+"benchmark",
+"q073"
+],
+"r111": [
+"benchmark",
+"q030"
+],
+"r112": [
+"fictional",
+46
+],
+"r113": [
+"benchmark",
+"q061"
+],
+"r114": [
+"benchmark",
+"q100"
+],
+"r115": [
+"fictional",
+28
+],
+"r116": [
+"benchmark",
+"q003"
+],
+"r117": [
+"fictional",
+30
+],
+"r118": [
+"benchmark",
+"q159"
+],
+"r119": [
+"benchmark",
+"q086"
+],
+"r120": [
+"benchmark",
+"q043"
+],
+"r121": [
+"fictional",
+40
+],
+"r122": [
+"benchmark",
+"q147"
+],
+"r123": [
+"benchmark",
+"q139"
+],
+"r124": [
+"benchmark",
+"q194"
+],
+"r125": [
+"fictional",
+27
+],
+"r126": [
+"fictional",
+58
+],
+"r127": [
+"benchmark",
+"q146"
+],
+"r128": [
+"fictional",
+39
+],
+"r129": [
+"fictional",
+21
+],
+"r130": [
+"fictional",
+53
+],
+"r131": [
+"fictional",
+59
+],
+"r132": [
+"fictional",
+15
+],
+"r133": [
+"benchmark",
+"q093"
+],
+"r134": [
+"benchmark",
+"q169"
+],
+"r135": [
+"benchmark",
+"q001"
+],
+"r136": [
+"benchmark",
+"q122"
+],
+"r137": [
+"fictional",
+3
+],
+"r138": [
+"benchmark",
+"q136"
+],
+"r139": [
+"fictional",
+50
+],
+"r140": [
+"benchmark",
+"q218"
+],
+"r141": [
+"fictional",
+19
+],
+"r142": [
+"benchmark",
+"q036"
+],
+"r143": [
+"fictional",
+51
+],
+"r144": [
+"fictional",
+13
+],
+"r145": [
+"benchmark",
+"q154"
+],
+"r146": [
+"fictional",
+8
+],
+"r147": [
+"benchmark",
+"q193"
+],
+"r148": [
+"benchmark",
+"q206"
+],
+"r149": [
+"benchmark",
+"q152"
+],
+"r150": [
+"benchmark",
+"q214"
+],
+"r151": [
+"benchmark",
+"q007"
+],
+"r152": [
+"benchmark",
+"q149"
+],
+"r153": [
+"benchmark",
+"q108"
+],
+"r154": [
+"benchmark",
+"q090"
+],
+"r155": [
+"fictional",
+24
+],
+"r156": [
+"benchmark",
+"q069"
+],
+"r157": [
+"benchmark",
+"q078"
+],
+"r158": [
+"benchmark",
+"q104"
+],
+"r159": [
+"fictional",
+49
+],
+"r160": [
+"benchmark",
+"q178"
+],
+"r161": [
+"benchmark",
+"q134"
+],
+"r162": [
+"benchmark",
+"q172"
+],
+"r163": [
+"benchmark",
+"q046"
+],
+"r164": [
+"benchmark",
+"q201"
+],
+"r165": [
+"benchmark",
+"q042"
+],
+"r166": [
+"benchmark",
+"q184"
+],
+"r167": [
+"benchmark",
+"q123"
+],
+"r168": [
+"benchmark",
+"q182"
+],
+"r169": [
+"benchmark",
+"q141"
+],
+"r170": [
+"benchmark",
+"q005"
+],
+"r171": [
+"benchmark",
+"q044"
+],
+"r172": [
+"fictional",
+54
+],
+"r173": [
+"benchmark",
+"q025"
+],
+"r174": [
+"benchmark",
+"q208"
+],
+"r175": [
+"benchmark",
+"q099"
+],
+"r176": [
+"benchmark",
+"q188"
+],
+"r177": [
+"benchmark",
+"q140"
+],
+"r178": [
+"benchmark",
+"q164"
+],
+"r179": [
+"benchmark",
+"q068"
+],
+"r180": [
+"benchmark",
+"q203"
+],
+"r181": [
+"benchmark",
+"q027"
+],
+"r182": [
+"benchmark",
+"q011"
+],
+"r183": [
+"benchmark",
+"q089"
+],
+"r184": [
+"fictional",
+26
+],
+"r185": [
+"benchmark",
+"q049"
+],
+"r186": [
+"benchmark",
+"q131"
+],
+"r187": [
+"fictional",
+56
+],
+"r188": [
+"benchmark",
+"q101"
+],
+"r189": [
+"benchmark",
+"q072"
+],
+"r190": [
+"benchmark",
+"q008"
+],
+"r191": [
+"benchmark",
+"q137"
+],
+"r192": [
+"benchmark",
+"q106"
+],
+"r193": [
+"fictional",
+25
+],
+"r194": [
+"fictional",
+2
+],
+"r195": [
+"benchmark",
+"q062"
+],
+"r196": [
+"benchmark",
+"q156"
+],
+"r197": [
+"fictional",
+44
+],
+"r198": [
+"fictional",
+9
+],
+"r199": [
+"fictional",
+57
+],
+"r200": [
+"fictional",
+22
+],
+"r201": [
+"benchmark",
+"q038"
+],
+"r202": [
+"benchmark",
+"q212"
+],
+"r203": [
+"benchmark",
+"q121"
+],
+"r204": [
+"fictional",
+48
+],
+"r205": [
+"benchmark",
+"q071"
+],
+"r206": [
+"benchmark",
+"q145"
+],
+"r207": [
+"benchmark",
+"q207"
+],
+"r208": [
+"benchmark",
+"q051"
+],
+"r209": [
+"benchmark",
+"q189"
+],
+"r210": [
+"benchmark",
+"q029"
+],
+"r211": [
+"benchmark",
+"q197"
+],
+"r212": [
+"benchmark",
+"q161"
+],
+"r213": [
+"benchmark",
+"q205"
+],
+"r214": [
+"benchmark",
+"q087"
+],
+"r215": [
+"benchmark",
+"q180"
+],
+"r216": [
+"fictional",
+4
+],
+"r217": [
+"benchmark",
+"q070"
+],
+"r218": [
+"benchmark",
+"q192"
+],
+"r219": [
+"benchmark",
+"q102"
+],
+"r220": [
+"fictional",
+18
+],
+"r221": [
+"benchmark",
+"q171"
+],
+"r222": [
+"benchmark",
+"q165"
+],
+"r223": [
+"fictional",
+14
+],
+"r224": [
+"fictional",
+5
+],
+"r225": [
+"benchmark",
+"q174"
+],
+"r226": [
+"benchmark",
+"q153"
+],
+"r227": [
+"benchmark",
+"q088"
+],
+"r228": [
+"benchmark",
+"q076"
+],
+"r229": [
+"fictional",
+12
+],
+"r230": [
+"benchmark",
+"q017"
+],
+"r231": [
+"benchmark",
+"q015"
+],
+"r232": [
+"benchmark",
+"q092"
+],
+"r233": [
+"benchmark",
+"q185"
+],
+"r234": [
+"benchmark",
+"q199"
+],
+"r235": [
+"benchmark",
+"q097"
+],
+"r236": [
+"fictional",
+0
+],
+"r237": [
+"benchmark",
+"q103"
+],
+"r238": [
+"benchmark",
+"q215"
+],
+"r239": [
+"benchmark",
+"q040"
+],
+"r240": [
+"benchmark",
+"q160"
+],
+"r241": [
+"fictional",
+17
+],
+"r242": [
+"benchmark",
+"q066"
+],
+"r243": [
+"benchmark",
+"q144"
+],
+"r244": [
+"benchmark",
+"q210"
+],
+"r245": [
+"benchmark",
+"q047"
+],
+"r246": [
+"benchmark",
+"q120"
+],
+"r247": [
+"fictional",
+10
+],
+"r248": [
+"benchmark",
+"q220"
+],
+"r249": [
+"benchmark",
+"q014"
+],
+"r250": [
+"benchmark",
+"q056"
+],
+"r251": [
+"fictional",
+35
+],
+"r252": [
+"benchmark",
+"q127"
+],
+"r253": [
+"fictional",
+45
+],
+"r254": [
+"benchmark",
+"q060"
+],
+"r255": [
+"benchmark",
+"q150"
+],
+"r256": [
+"benchmark",
+"q110"
+],
+"r257": [
+"benchmark",
+"q074"
+],
+"r258": [
+"benchmark",
+"q200"
+],
+"r259": [
+"fictional",
+42
+],
+"r260": [
+"benchmark",
+"q050"
+],
+"r261": [
+"benchmark",
+"q183"
+],
+"r262": [
+"benchmark",
+"q142"
+],
+"r263": [
+"benchmark",
+"q107"
+],
+"r264": [
+"benchmark",
+"q004"
+],
+"r265": [
+"benchmark",
+"q190"
+],
+"r266": [
+"benchmark",
+"q028"
+],
+"r267": [
+"benchmark",
+"q118"
+],
+"r268": [
+"benchmark",
+"q002"
+],
+"r269": [
+"benchmark",
+"q112"
+],
+"r270": [
+"benchmark",
+"q085"
+],
+"r271": [
+"benchmark",
+"q217"
+],
+"r272": [
+"fictional",
+33
+],
+"r273": [
+"benchmark",
+"q162"
+],
+"r274": [
+"benchmark",
+"q196"
+],
+"r275": [
+"benchmark",
+"q116"
+],
+"r276": [
+"benchmark",
+"q010"
+],
+"r277": [
+"benchmark",
+"q024"
+],
+"r278": [
+"benchmark",
+"q039"
+],
+"r279": [
+"benchmark",
+"q176"
+],
+"r280": [
+"benchmark",
+"q105"
+]
+}

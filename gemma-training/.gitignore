@@ -1,7 +1,5 @@
-# Model weights (.cache/) and datasets (data/) stay local: scripts 01 and 02
-# download the datasets, and the first Gemma run downloads the model.
+# The Hugging Face model cache stays local; the first Gemma run downloads the model.
 .cache/
-data/
 # outputs/: the logs, metrics, predictions, each run's history.json and its
 # best/adapter_config.json are committed. The adapter weights (140 MB each,
 # *.safetensors at the repo root), per-epoch checkpoints and PEFT model cards stay local.
